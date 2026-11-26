@@ -114,7 +114,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             </h2>
             <p class="text-muted mb-1">
                 
-                    University of Amsterdam, The Netherlands
+                    University of Amsterdam &amp; VU Amsterdam
                 
             </p>
             <ul id="nav-links" class="list-inline mb-2">
@@ -125,18 +125,18 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     </li>
                 
                     <li class="list-inline-item">
-                        <a class="badge badge-white " href="/photos/" title="Photos">Photos</a>
+                        <a class="badge badge-white " href="/notes/" title="Undergraduate Notes">Notes</a>
                     </li>
                 
                     <li class="list-inline-item">
-                        <a class="badge badge-white " href="/notes/" title="Undergraduate Notes">Notes</a>
+                        <a class="badge badge-white " href="/photos/" title="Photos">Photos</a>
                     </li>
                 
             </ul>
             <ul id="nav-social" class="list-inline">
                 
                     <li class="list-inline-item mr-3">
-                        <a href="https://github.com/RuneTan" target="_blank" title="GitHub">
+                        <a href="https://github.com/RuneTan" target="_blank" rel="noopener" title="GitHub">
                             
                                 <i class="fab fa-github fa-1x text-muted"></i>
                             
@@ -144,7 +144,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     </li>
                 
                     <li class="list-inline-item mr-3">
-                        <a href="https://www.linkedin.com/in/zilitan" target="_blank" title="LinkedIn">
+                        <a href="https://www.linkedin.com/in/zilitan" target="_blank" rel="noopener" title="LinkedIn">
                             
                                 <i class="fab fa-linkedin fa-1x text-muted"></i>
                             
@@ -152,9 +152,9 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     </li>
                 
                     <li class="list-inline-item mr-3">
-                        <a href="mailto:zili.tan@student.uva.nl" target="_blank" title="Email">
+                        <a href="mailto:zili.tan@student.uva.nl" title="Email">
                             
-                                <i class="fa-solid fa-envelope fa-1x text-muted"></i>
+                                <i class="fa-solid fa-envelope fa-1x text-muted"></i> <span class="text-muted small">zili.tan@student.uva.nl</span>
                             
                         </a>
                     </li>
@@ -185,7 +185,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .education-entry {
                 display: grid;
                 grid-template-columns: minmax(0, 1fr) max-content;
-                grid-template-areas: "institution dates" "degree degree";
+                grid-template-areas: "institution dates" "degree grade";
                 gap: 0.15rem 1.5rem;
                 margin-bottom: 1.1rem;
             }
@@ -202,13 +202,23 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 margin: 0;
                 font-style: italic;
             }
+            .education-grade {
+                grid-area: grade;
+                justify-self: end;
+                font-size: 0.95em;
+                text-align: right;
+            }
             @media (max-width: 640px) {
                 .education-entry {
                     grid-template-columns: minmax(0, 1fr);
-                    grid-template-areas: "institution" "degree" "dates";
-                    row-gap: 0.25rem;
+                    grid-template-areas: "institution" "degree" "grade" "dates";
+                    row-gap: 0.2rem;
                 }
-                .education-dates { max-width: 100%; }
+                .education-dates, .education-grade {
+                    justify-self: start;
+                    text-align: left;
+                    max-width: 100%;
+                }
             }
             .research-interest {
                 border-bottom: 1px solid rgba(127, 127, 127, 0.35);
@@ -239,35 +249,40 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .research-interest:last-of-type { margin-bottom: 1rem; }
         </style>
         <main class="home-content pl-sm-4 ml-sm-5">
-            <p>I am a master&rsquo;s student in theoretical physics, now moving into AI agent research. My interests include continual learning, self-evolving agents, and reinforcement learning.</p>
+            <p>I am a master&rsquo;s student in theoretical physics moving into AI agent research, focusing on <strong>continual learning</strong>, <strong>self-evolving agents</strong>, and <strong>reinforcement learning</strong>. I am applying for <strong>PhD positions starting in Fall 2027</strong>, and I am also open to <strong>research assistant or research internship opportunities from early 2027</strong>.</p>
 <h2 id="education">Education</h2>
 <div class="education-entry">
     <strong class="education-institution">University of Amsterdam &amp; Vrije Universiteit Amsterdam</strong>
     <span class="education-dates">09/2025–06/2027 (expected)</span>
     <p class="education-degree">MSc in Physics and Astronomy (joint degree), Theoretical Physics track</p>
+    <span class="education-grade">Average grade: 8.62/10</span>
 </div>
 
 <div class="education-entry">
     <strong class="education-institution">Sun Yat-sen University</strong>
     <span class="education-dates">09/2021–07/2025</span>
     <p class="education-degree">BSc in Physics</p>
+    <span class="education-grade">Average grade: 8.57/10</span>
 </div>
 
 <h2 id="papers--preprints">Papers &amp; Preprints</h2>
 <p>Meng Bi, Jinhai Yang, <strong>Zili Tan</strong>, Bowei He, Hong Huang, and Xue Liu. <em>Wright–Gödel Machine: Mitigating Homogenization in Self-Improving Agents.</em> Under review at ICLR 2027.</p>
+<p><em>My contributions:</em> Investigated diversity collapse (&ldquo;genetic homogenization&rdquo;) in self-improving coding agents, proposed EXP3 over Thompson Sampling to maintain lineage diversity, and co-designed a BAI-MCTS-inspired evaluation strategy.</p>
 <p><a href="/papers/mitigating-genetic-homogenization.pdf">Read the paper (PDF)</a> · <a href="https://github.com/RuneTan/Mitigating-Genetic-Homogenization-in-Self-Improving-Agents">GitHub manuscript repository</a></p>
 <h2 id="ongoing-research-projects">Ongoing Research Projects</h2>
 <h3 id="memturn-continual-learning-in-resource-constrained-agents">MemTurn: Continual Learning in Resource-Constrained Agents</h3>
-<p><em>Exploratory research · In progress</em></p>
-<p>I built MemTurn to study which experiences an agent should keep so it can continue learning as new tasks arrive, even with limited memory and compute. To track overall performance, I defined cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>) as the sum of scores on tasks completed on time. I designed two metrics to assess the value of prior experience under the same feedback budget. <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math> measures how much that experience helps an agent handle familiar types of tasks. <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math> measures how much it helps the agent learn new types of tasks.</p>
+<p><em>Solo exploratory research · In progress</em></p>
+<p>I built MemTurn to study how agents can keep learning from experience under fixed memory and compute budgets. Inspired by use and disuse, MemTurn internalizes selected experiences and compresses less-used ones as new tasks arrive. To evaluate retention and cross-task transfer under identical feedback budgets, I defined cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>) as the sum of scores on tasks completed on time, along with <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math> (transfer to familiar task families) and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math> (adaptation to unseen task families). Controlled evaluations are currently underway.</p>
 <p><a href="https://github.com/RuneTan/MemTurn">MemTurn (GitHub)</a></p>
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke, Nikhef / University of Amsterdam</em></p>
-<p>I built a MadGraph workflow for parton-level event generation. Ablation experiments showed that validation gates improved its task success rate. Using ATLAS Monte Carlo job options, I designed a 17-task benchmark on which the workflow achieved a 94.1% success rate with a simulated user.</p>
+<p>I built a LangGraph agentic workflow that translates physics requests into MadGraph simulations, asks users to resolve ambiguous physics choices, and produces parton-level event samples and kinematic plots. Using ATLAS Monte Carlo job options, I constructed a 17-task benchmark on which the workflow achieved a <strong>94.1% success rate</strong> with a simulated user; ablation studies showed that automated validation gates improved task success.</p>
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial</a></p>
-<h2 id="future-research-plans">Future Research Plans</h2>
+<h2 id="future-research-directions">Future Research Directions</h2>
+<h3 id="fitnessutility-alignment-in-evolving-language-agents">Fitness–Utility Alignment in Evolving Language Agents</h3>
+<p>In self-evolving agent populations, selection usually favors individuals with the highest task performance. Yet performing well oneself and producing experience that helps <em>other</em> learners are distinct properties. I am designing controlled interactive environments to measure when individual fitness and transferable experience utility align or decouple—especially under varying exploration costs, environmental non-stationarity, and selection pressure—and whether performance-based selection amplifies this mismatch across generations.</p>
 <h3 id="revising-assumptions-during-reasoning">Revising Assumptions During Reasoning</h3>
-<p>In theoretical physics, a derivation can lead to an unphysical solution. We check the steps and ask whether an assumption has been pushed beyond its range of validity. Any revision still has to fit the evidence and respect known physical principles. This leads me to a question I would like to study through reinforcement learning. When an agent&rsquo;s reasoning stalls, can it learn when to pursue its current line of reasoning, when to seek more evidence, and when it has grounds to revise a particular assumption? Can that judgment transfer to unfamiliar tasks?</p>
+<p>In theoretical physics, a derivation can lead to an unphysical solution, prompting us to ask whether a starting assumption has been pushed beyond its range of validity while keeping any revision consistent with evidence and known principles. I am interested in studying a related question through reinforcement learning: when an agent&rsquo;s reasoning stalls, can it learn when to continue along its current path, when to gather more evidence, and when it has grounds to revise an underlying assumption—and can that judgment transfer to unfamiliar tasks?</p>
 
         </main>
     
