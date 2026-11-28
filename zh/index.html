@@ -250,7 +250,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-figure img {
                 width: 100%;
-                max-width: min(100%, 480px);
+                max-width: min(100%, 780px);
                 height: auto;
                 background: #ffffff;
                 padding: 0.45rem;
@@ -259,10 +259,35 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-figure figcaption {
                 margin-top: 0.45rem;
-                font-size: 0.88em;
+                font-size: 0.86em;
                 color: #6c757d;
                 text-align: left;
-                line-height: 1.5;
+                line-height: 1.48;
+            }
+            .project-split {
+                display: grid;
+                grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
+                gap: 1.5rem;
+                align-items: start;
+                margin: 0.75rem 0 1.25rem;
+            }
+            .project-split .project-figure {
+                margin: 0;
+            }
+            .project-split .project-figure img {
+                max-width: 100%;
+            }
+            .project-split-body > p:last-child {
+                margin-bottom: 0;
+            }
+            @media (max-width: 768px) {
+                .project-split {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 0.9rem;
+                }
+                .project-split .project-figure img {
+                    max-width: min(100%, 360px);
+                }
             }
             html[data-theme="dark"] .project-figure figcaption {
                 color: #9aa3ad;
@@ -292,19 +317,25 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <h2 id="正在进行中的研究项目">正在进行中的研究项目</h2>
 <h3 id="memturn面向智能体持续学习的用进废退记忆更替">MemTurn：面向智能体持续学习的用进废退记忆更替</h3>
 <p><em>准备投稿 ACL 2027 · 合作者：Meng Bi</em></p>
-<p>我提出了 MemTurn 框架并搭建了初始原型，用于在固定记忆和算力预算下，将外部记忆维护与 LoRA 参数更新统一到同一套生命周期中，并与合作者 Meng Bi 共同引入“用进废退”的概念来刻画这一机制。在常规周期上，<strong>USE</strong> 对活跃记忆进行归纳，筛选跨任务高覆盖率的经验并通过混合监督微调进 LoRA，同时保留该条外部摘要以维持显式适用条件；在较慢周期上，<strong>DISUSE</strong> 对长期未被检索的冷记忆做免训练压缩，在抑制记忆膨胀的同时保护模型可塑性。我设计了围绕 ScienceWorld 与 Database Exploration（基于 Qwen3-8B）的评估实验及累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）指标；Meng Bi 在原型基础上进行了改进并负责运行实验。前期先导实验支持训练后保留摘要优于立即删除，完整成对基准评估正在进行中。</p>
-<figure class="project-figure">
-    <img src="/images/memturn-fig1.svg" alt="MemTurn 框架总览图：USE 周期性将高覆盖率经验微调进 LoRA 并保持可检索，DISUSE 对冷记忆做免训练压缩。" loading="lazy" />
-    <figcaption><strong>图 1：</strong> MemTurn 框架总览。每 <em>B</em> 个任务，USE 汇总活跃条目、选取一条高覆盖率摘要更新 LoRA 并标记已训练（仍保留检索）；每 <em>qB</em> 个任务，DISUSE 将未被检索的冷条目免训练压缩至不超过原 token 长度的一半。</figcaption>
-</figure>
+<div class="project-split">
+    <figure class="project-figure project-figure-compact">
+        <img src="/images/memturn-fig1.svg" alt="MemTurn 框架总览图：USE 周期性将高覆盖率经验微调进 LoRA 并保持可检索，DISUSE 对冷记忆做免训练压缩。" loading="lazy" />
+        <figcaption><strong>图 1：</strong> MemTurn 框架总览。每 <em>B</em> 个任务，USE 汇总活跃条目、选取一条高覆盖率摘要更新 LoRA 并标记已训练（仍保留检索）；每 <em>qB</em> 个任务，DISUSE 将未被检索的冷条目免训练压缩至不超过原 token 长度的一半。</figcaption>
+    </figure>
+    <div class="project-split-body">
 
+<p>我提出了 MemTurn 框架并搭建了初始原型，用于在固定记忆和算力预算下，将外部记忆维护与 LoRA 参数更新统一到同一套生命周期中，并与合作者 Meng Bi 共同引入“用进废退”的概念来刻画这一机制。在常规周期上，<strong>USE</strong> 对活跃记忆进行归纳，筛选跨任务高覆盖率的经验并通过混合监督微调进 LoRA，同时保留该条外部摘要以维持显式适用条件；在较慢周期上，<strong>DISUSE</strong> 对长期未被检索的冷记忆做免训练压缩，在抑制记忆膨胀的同时保护模型可塑性。</p>
+<p>我设计了围绕 ScienceWorld 与 Database Exploration（基于 Qwen3-8B）的评估实验及累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）指标；Meng Bi 在原型基础上进行了改进并负责运行实验。前期先导实验支持训练后保留摘要优于立即删除，完整成对基准评估正在进行中。</p>
 <p><a href="/papers/memturn-preprint.pdf">预览稿（PDF）</a> · <a href="https://github.com/RuneTan/MemTurn">MemTurn（GitHub）</a></p>
+    </div>
+</div>
+
 <h3 id="面向-lhc-的-smeft-事件生成智能体-ai-工作流">面向 LHC 的 SMEFT 事件生成：智能体 AI 工作流</h3>
 <p><em>硕士论文项目 · 进行中 · 导师：Wouter Verkerke 教授，Nikhef / 阿姆斯特丹大学</em></p>
 <p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，统一支持本地与 API 大模型后端，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过 5 个独立自动校验门控与原生配置卡片审核（native card review）及时拦截错误并澄清模糊物理选项，交付经校验的部分子级（LHE）和粒子级（HepMC2）事例样本及分析结果。在基于 ATLAS 蒙特卡洛生成配置（Job Options）构建的 <strong>24 题粒子级基准测试</strong>（<code>mg5-pythia8-24-v3</code>，对硬过程、部分子簇射与基准相空间物理量独立评分）中，配对消融实验在开启校验门控时取得 <strong>23/24（95.8%）物理通过率</strong>与 <strong>0 次静默物理错误</strong>（关闭门控为 22/24 且出现 1 次静默物理错误），并在共同通过的 21 题上将 token 消耗降低 <strong>12.8%</strong>；模块化重构与单次默认原生卡片审核在保持 23/24 通过率的同时，进一步将共同通过任务的 token 消耗压缩约 <strong>71%</strong>（4.27M → 1.23M）。</p>
 <figure class="project-figure">
-    <img src="/images/smeft-workflow-fig.svg" alt="SMEFT 智能体模拟工作流总览图：LangGraph 规划智能体结合 UFO 与经验记忆生成 MadGraph/Pythia 8 原生配置卡片，经由 5 个自动校验门控分发至样本交付或有界修复与人工审核。" loading="lazy" />
-    <figcaption><strong>图 2：</strong> SMEFT 智能体模拟工作流总览。规划智能体结合 SMEFTsim UFO 信息与经验记忆生成 MadGraph/Pythia 8 原生配置卡片；5 个自动校验门控（环境、规格、卡片、样本与记忆准入）负责把关，通过后交付 LHE/HepMC2 校验样本，失败则进入有界修复或人工审核闭环。</figcaption>
+    <img src="/images/smeft-workflow-fig.svg" alt="SMEFT 智能体模拟工作流四阶段串行流水线：规划与规格校验、原生卡片与审核、模拟与簇射、交付与经验记忆准入，配备 5 个自动校验门控、有界修复与人工审核闭环及 TaskStore 溯源日志。" loading="lazy" />
+    <figcaption><strong>图 2：</strong> SMEFT 智能体模拟工作流串行流水线。物理需求依次经过规划与规格校验（G1–G2）、原生配置卡片与审核（G3）、MadGraph/Pythia 8 模拟与簇射（G4）以及样本交付与经验记忆准入（G5）四个阶段；任一门控报错时触发有界阶段修复或人工审核，全程由 TaskStore 记录可恢复的溯源日志。</figcaption>
 </figure>
 
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">模拟工作流（GitHub）</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim 到探测器模拟教程</a></p>

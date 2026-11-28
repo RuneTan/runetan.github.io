@@ -250,7 +250,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-figure img {
                 width: 100%;
-                max-width: min(100%, 480px);
+                max-width: min(100%, 780px);
                 height: auto;
                 background: #ffffff;
                 padding: 0.45rem;
@@ -259,10 +259,35 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-figure figcaption {
                 margin-top: 0.45rem;
-                font-size: 0.88em;
+                font-size: 0.86em;
                 color: #6c757d;
                 text-align: left;
-                line-height: 1.5;
+                line-height: 1.48;
+            }
+            .project-split {
+                display: grid;
+                grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
+                gap: 1.5rem;
+                align-items: start;
+                margin: 0.75rem 0 1.25rem;
+            }
+            .project-split .project-figure {
+                margin: 0;
+            }
+            .project-split .project-figure img {
+                max-width: 100%;
+            }
+            .project-split-body > p:last-child {
+                margin-bottom: 0;
+            }
+            @media (max-width: 768px) {
+                .project-split {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 0.9rem;
+                }
+                .project-split .project-figure img {
+                    max-width: min(100%, 360px);
+                }
             }
             html[data-theme="dark"] .project-figure figcaption {
                 color: #9aa3ad;
@@ -292,19 +317,25 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <h2 id="ongoing-research-projects">Ongoing Research Projects</h2>
 <h3 id="memturn-use-and-disuse-memory-turnover-for-continual-agent-learning">MemTurn: Use-and-Disuse Memory Turnover for Continual Agent Learning</h3>
 <p><em>Manuscript in preparation for ACL 2027 · Collaborator: Meng Bi</em></p>
-<p>I proposed MemTurn and built the initial prototype to coordinate external memory and LoRA parameter updates under fixed memory and compute budgets; together with Meng Bi, I introduced the <em>use-and-disuse</em> framing. On a regular cycle, <strong>USE</strong> consolidates active entries, selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning, and marks them as trained while keeping them retrievable. On a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved memories without training to prevent memory bloat while protecting plasticity. I designed the evaluation protocol and metrics—cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>), stability (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>), and plasticity (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>)—on ScienceWorld and Database Exploration over Qwen3-8B, while Meng Bi refined the prototype and is running the experiments. Early pilot runs support post-training retention over immediate deletion; full paired evaluations are currently underway.</p>
-<figure class="project-figure">
-    <img src="/images/memturn-fig1.svg" alt="Overview of MemTurn: USE consolidates active memories into LoRA while keeping them retrievable; DISUSE compresses cold unretrieved memories without training." loading="lazy" />
-    <figcaption><strong>Figure 1:</strong> Overview of MemTurn. Every <em>B</em> tasks, USE consolidates active entries, reinforces one high-coverage summary into LoRA, and keeps it retrievable; every <em>qB</em> tasks, DISUSE compresses cold, unretrieved entries to at most half their token budget without training.</figcaption>
-</figure>
+<div class="project-split">
+    <figure class="project-figure project-figure-compact">
+        <img src="/images/memturn-fig1.svg" alt="Overview of MemTurn: USE consolidates active memories into LoRA while keeping them retrievable; DISUSE compresses cold unretrieved memories without training." loading="lazy" />
+        <figcaption><strong>Figure 1:</strong> Overview of MemTurn. Every <em>B</em> tasks, USE consolidates active entries, reinforces one high-coverage summary into LoRA, and keeps it retrievable; every <em>qB</em> tasks, DISUSE compresses cold, unretrieved entries to at most half their token budget without training.</figcaption>
+    </figure>
+    <div class="project-split-body">
 
+<p>I proposed MemTurn and built the initial prototype to coordinate external memory and LoRA parameter updates under fixed memory and compute budgets; together with Meng Bi, I introduced the <em>use-and-disuse</em> framing. On a regular cycle, <strong>USE</strong> consolidates active entries, selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning, and marks them as trained while keeping them retrievable. On a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved memories without training to prevent memory bloat while protecting plasticity.</p>
+<p>I designed the evaluation protocol and metrics—cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>), stability (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>), and plasticity (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>)—on ScienceWorld and Database Exploration over Qwen3-8B, while Meng Bi refined the prototype and is running the experiments. Early pilot runs support post-training retention over immediate deletion; full paired evaluations are currently underway.</p>
 <p><a href="/papers/memturn-preprint.pdf">Draft preprint (PDF)</a> · <a href="https://github.com/RuneTan/MemTurn">MemTurn (GitHub)</a></p>
+    </div>
+</div>
+
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke, Nikhef / University of Amsterdam</em></p>
 <p>I built a modular LangGraph agentic workflow supporting unified local and API LLM backends that translates particle-physics requests into MadGraph and Pythia 8 simulations, uses five independent automated validation gates and native card review to catch configuration errors and resolve ambiguous physics choices, and delivers verified parton-level (LHE) and particle-level (HepMC2) event samples with analysis outputs. On a <strong>24-task particle-level benchmark</strong> (<code>mg5-pythia8-24-v3</code>) built from ATLAS Monte Carlo job options and graded independently on hard-process, shower, and fiducial physics checks, paired ablations achieved <strong>23/24 physics passes (95.8%)</strong> with <strong>0 silent physics failures</strong> when validation gates were enabled (vs. 22/24 with 1 silent physics failure without gates), while reducing token usage by <strong>12.8%</strong> on shared-pass cases. Modular refactoring and a single default native-card review further reduced token consumption on shared-pass tasks by <strong>~71%</strong> (4.27M → 1.23M tokens) at the same 23/24 pass rate.</p>
 <figure class="project-figure">
-    <img src="/images/smeft-workflow-fig.svg" alt="Overview of the SMEFT agentic simulation workflow: a LangGraph planner drafts native MadGraph/Pythia 8 cards checked by five automated validation gates, routing verified runs to delivery and failed checks to bounded repair or human review." loading="lazy" />
-    <figcaption><strong>Figure 2:</strong> Overview of the SMEFT agentic simulation workflow. The planner drafts native MadGraph/Pythia 8 cards using SMEFTsim UFO metadata and experience memory; five automated validation gates check environment, specification, cards, samples, and memory admission, routing verified runs to LHE/HepMC2 delivery and failures to bounded repair or human review.</figcaption>
+    <img src="/images/smeft-workflow-fig.svg" alt="Four-stage serial pipeline of the SMEFT agentic simulation workflow: Plan &amp; Spec, Native Cards, Run &amp; Shower, and Deliver, guarded by five automated validation gates with a bounded repair/human review loop and TaskStore provenance logs." loading="lazy" />
+    <figcaption><strong>Figure 2:</strong> Serial pipeline of the SMEFT agentic simulation workflow. A physics request progresses through four guarded stages—Plan &amp; Spec (G1–G2), Native Cards &amp; Review (G3), MadGraph/Pythia 8 Run &amp; Shower (G4), and Delivery &amp; Memory Admission (G5)—with bounded stage repair / human review on gate mismatches and full TaskStore provenance logging.</figcaption>
 </figure>
 
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial</a></p>
