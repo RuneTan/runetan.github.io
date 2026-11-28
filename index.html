@@ -117,6 +117,11 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     University of Amsterdam &amp; VU Amsterdam
                 
             </p>
+            
+            <p class="text-muted small mb-2">
+                <a class="text-muted" href="mailto:zili.tan@student.uva.nl">zili.tan@student.uva.nl</a>
+            </p>
+            
             <ul id="nav-links" class="list-inline mb-2">
                 
                 
@@ -147,14 +152,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                         <a href="https://www.linkedin.com/in/zilitan" target="_blank" rel="noopener" title="LinkedIn">
                             
                                 <i class="fab fa-linkedin fa-1x text-muted"></i>
-                            
-                        </a>
-                    </li>
-                
-                    <li class="list-inline-item mr-3">
-                        <a href="mailto:zili.tan@student.uva.nl" title="Email">
-                            
-                                <i class="fa-solid fa-envelope fa-1x text-muted"></i> <span class="text-muted small">zili.tan@student.uva.nl</span>
                             
                         </a>
                     </li>
@@ -247,6 +244,28 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .research-interest[open] .research-interest-chevron { transform: rotate(90deg); }
             .research-interest-body { padding-top: 0.25rem; }
             .research-interest:last-of-type { margin-bottom: 1rem; }
+            .project-figure {
+                margin: 1rem 0 1.15rem;
+                text-align: center;
+            }
+            .project-figure img {
+                max-width: min(100%, 480px);
+                height: auto;
+                background: #ffffff;
+                padding: 0.45rem;
+                border-radius: 0.45rem;
+                border: 1px solid rgba(127, 127, 127, 0.25);
+            }
+            .project-figure figcaption {
+                margin-top: 0.45rem;
+                font-size: 0.88em;
+                color: #6c757d;
+                text-align: left;
+                line-height: 1.5;
+            }
+            html[data-theme="dark"] .project-figure figcaption {
+                color: #9aa3ad;
+            }
         </style>
         <main class="home-content pl-sm-4 ml-sm-5">
             <p>I am a master&rsquo;s student in theoretical physics moving into AI agent research, focusing on <strong>continual learning</strong>, <strong>self-evolving agents</strong>, and <strong>reinforcement learning</strong>. I am applying for <strong>PhD positions starting in Fall 2027</strong>, and I am also open to <strong>research assistant or research internship opportunities from early 2027</strong>.</p>
@@ -269,14 +288,21 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p>Meng Bi, Jinhai Yang, <strong>Zili Tan</strong>, Bowei He, Hong Huang, and Xue Liu. <em>Wright–Gödel Machine: Mitigating Homogenization in Self-Improving Agents.</em> Under review at ICLR 2027.</p>
 <p><em>My contributions:</em> Investigated diversity collapse (&ldquo;genetic homogenization&rdquo;) in self-improving coding agents, proposed EXP3 over Thompson Sampling to maintain lineage diversity, and co-designed a BAI-MCTS-inspired evaluation strategy.</p>
 <p><a href="/papers/mitigating-genetic-homogenization.pdf">Read the paper (PDF)</a> · <a href="https://github.com/RuneTan/Mitigating-Genetic-Homogenization-in-Self-Improving-Agents">GitHub manuscript repository</a></p>
+<p><strong>Zili Tan</strong>. <em>MemTurn: Use-and-Disuse Memory Turnover for Continual Agent Learning.</em> Manuscript in preparation for ACL 2027.</p>
+<p><a href="/papers/memturn-preprint.pdf">Read the draft preprint (PDF)</a> · <a href="https://github.com/RuneTan/MemTurn">MemTurn (GitHub)</a></p>
 <h2 id="ongoing-research-projects">Ongoing Research Projects</h2>
-<h3 id="memturn-continual-learning-in-resource-constrained-agents">MemTurn: Continual Learning in Resource-Constrained Agents</h3>
-<p><em>Solo exploratory research · In progress</em></p>
-<p>I built MemTurn to study how agents can keep learning from experience under fixed memory and compute budgets. Inspired by use and disuse, MemTurn internalizes selected experiences and compresses less-used ones as new tasks arrive. To evaluate retention and cross-task transfer under identical feedback budgets, I defined cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>) as the sum of scores on tasks completed on time, along with <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math> (transfer to familiar task families) and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math> (adaptation to unseen task families). Controlled evaluations are currently underway.</p>
-<p><a href="https://github.com/RuneTan/MemTurn">MemTurn (GitHub)</a></p>
+<h3 id="memturn-use-and-disuse-memory-turnover-for-continual-agent-learning">MemTurn: Use-and-Disuse Memory Turnover for Continual Agent Learning</h3>
+<p><em>Manuscript in preparation for ACL 2027</em></p>
+<p>I built MemTurn to coordinate external memory and LoRA parameter updates within one usage-driven lifecycle under fixed memory and compute budgets. On a regular cycle, <strong>USE</strong> consolidates active entries, selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning, and marks them as trained while keeping them retrievable. On a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved memories without training to prevent memory bloat while protecting plasticity. Evaluated on ScienceWorld and Database Exploration over Qwen3-8B using cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>), stability (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>), and plasticity (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>), early pilot runs support post-training retention over immediate deletion; full paired evaluations are currently underway.</p>
+<figure class="project-figure">
+    <img src="/images/memturn-fig1.png" alt="Overview of MemTurn: USE consolidates active memories into LoRA while keeping them retrievable; DISUSE compresses cold unretrieved memories without training." loading="lazy" />
+    <figcaption><strong>Figure 1:</strong> Overview of MemTurn. Every <em>B</em> tasks, USE consolidates active entries, reinforces one high-coverage summary into LoRA, and keeps it retrievable; every <em>qB</em> tasks, DISUSE compresses cold, unretrieved entries to at most half their token budget without training.</figcaption>
+</figure>
+
+<p><a href="/papers/memturn-preprint.pdf">Draft preprint (PDF)</a> · <a href="https://github.com/RuneTan/MemTurn">MemTurn (GitHub)</a></p>
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke, Nikhef / University of Amsterdam</em></p>
-<p>I built a LangGraph agentic workflow that translates physics requests into MadGraph simulations, asks users to resolve ambiguous physics choices, and produces parton-level event samples and kinematic plots. Using ATLAS Monte Carlo job options, I constructed a 17-task benchmark on which the workflow achieved a <strong>94.1% success rate</strong> with a simulated user; ablation studies showed that automated validation gates improved task success.</p>
+<p>I built a modular LangGraph agentic workflow supporting unified local and API LLM backends that translates particle-physics requests into MadGraph and Pythia 8 simulations, uses five independent automated checkers and native card review to catch configuration errors and resolve ambiguous physics choices, and delivers verified parton-level (LHE) and particle-level (HepMC2) event samples with analysis outputs. On a 17-task benchmark constructed from ATLAS Monte Carlo job options, the workflow achieved a <strong>94.1% success rate</strong> with a simulated user, and ablation studies showed that automated validation gates improved task success.</p>
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial</a></p>
 <h2 id="future-research-directions">Future Research Directions</h2>
 <h3 id="fitnessutility-alignment-in-evolving-language-agents">Fitness–Utility Alignment in Evolving Language Agents</h3>
