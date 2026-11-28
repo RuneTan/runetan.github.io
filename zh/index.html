@@ -288,12 +288,10 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p>Meng Bi, Jinhai Yang, <strong>Zili Tan</strong>, Bowei He, Hong Huang, and Xue Liu. <em>Wright–Gödel Machine: Mitigating Homogenization in Self-Improving Agents.</em> ICLR 2027 审稿中。</p>
 <p><em>主要贡献：</em> 研究递归自改进编程智能体中的多样性坍塌（“遗传同质化”），提出用 EXP3 替代 Thompson Sampling 以保留谱系探索多样性，并与合作者共同设计了受 BAI-MCTS 启发的评估策略。</p>
 <p><a href="/papers/mitigating-genetic-homogenization.pdf">阅读论文（PDF）</a> · <a href="https://github.com/RuneTan/Mitigating-Genetic-Homogenization-in-Self-Improving-Agents">GitHub 文稿仓库</a></p>
-<p><strong>Zili Tan</strong>. <em>MemTurn: Use-and-Disuse Memory Turnover for Continual Agent Learning.</em> 准备投稿 ACL 2027。</p>
-<p><a href="/papers/memturn-preprint.pdf">阅读预览稿（PDF）</a> · <a href="https://github.com/RuneTan/MemTurn">MemTurn（GitHub）</a></p>
 <h2 id="正在进行中的研究项目">正在进行中的研究项目</h2>
 <h3 id="memturn面向智能体持续学习的用进废退记忆更替">MemTurn：面向智能体持续学习的用进废退记忆更替</h3>
-<p><em>准备投稿 ACL 2027</em></p>
-<p>我开发 MemTurn，用于在固定记忆和算力预算下，将外部记忆维护与 LoRA 参数更新统一到同一套使用驱动的生命周期中。在常规周期上，<strong>USE</strong> 对活跃记忆进行归纳，筛选跨任务高覆盖率的经验并通过混合监督微调进 LoRA，同时保留该条外部摘要以维持显式适用条件；在较慢周期上，<strong>DISUSE</strong> 对长期未被检索的冷记忆做免训练压缩，在抑制记忆膨胀的同时保护模型可塑性。围绕 ScienceWorld 与 Database Exploration（基于 Qwen3-8B），我设计了累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）三轴评估协议；前期先导实验支持训练后保留摘要优于立即删除，完整成对基准评估正在进行中。</p>
+<p><em>准备投稿 ACL 2027 · 合作者：Meng Bi</em></p>
+<p>我提出了 MemTurn 框架并搭建了初始原型，用于在固定记忆和算力预算下，将外部记忆维护与 LoRA 参数更新统一到同一套生命周期中，并与合作者 Meng Bi 共同引入“用进废退”的概念来刻画这一机制。在常规周期上，<strong>USE</strong> 对活跃记忆进行归纳，筛选跨任务高覆盖率的经验并通过混合监督微调进 LoRA，同时保留该条外部摘要以维持显式适用条件；在较慢周期上，<strong>DISUSE</strong> 对长期未被检索的冷记忆做免训练压缩，在抑制记忆膨胀的同时保护模型可塑性。我设计了围绕 ScienceWorld 与 Database Exploration（基于 Qwen3-8B）的评估实验及累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）指标；Meng Bi 在原型基础上进行了改进并负责运行实验。前期先导实验支持训练后保留摘要优于立即删除，完整成对基准评估正在进行中。</p>
 <figure class="project-figure">
     <img src="/images/memturn-fig1.png" alt="MemTurn 框架总览图：USE 周期性将高覆盖率经验微调进 LoRA 并保持可检索，DISUSE 对冷记忆做免训练压缩。" loading="lazy" />
     <figcaption><strong>图 1：</strong> MemTurn 框架总览。每 <em>B</em> 个任务，USE 汇总活跃条目、选取一条高覆盖率摘要更新 LoRA 并标记已训练（仍保留检索）；每 <em>qB</em> 个任务，DISUSE 将未被检索的冷条目免训练压缩至不超过原 token 长度的一半。</figcaption>
