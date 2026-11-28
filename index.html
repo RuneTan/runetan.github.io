@@ -249,6 +249,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 text-align: center;
             }
             .project-figure img {
+                width: 100%;
                 max-width: min(100%, 480px);
                 height: auto;
                 background: #ffffff;
@@ -293,14 +294,19 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p><em>Manuscript in preparation for ACL 2027 · Collaborator: Meng Bi</em></p>
 <p>I proposed MemTurn and built the initial prototype to coordinate external memory and LoRA parameter updates under fixed memory and compute budgets; together with Meng Bi, I introduced the <em>use-and-disuse</em> framing. On a regular cycle, <strong>USE</strong> consolidates active entries, selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning, and marks them as trained while keeping them retrievable. On a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved memories without training to prevent memory bloat while protecting plasticity. I designed the evaluation protocol and metrics—cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>), stability (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>), and plasticity (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>)—on ScienceWorld and Database Exploration over Qwen3-8B, while Meng Bi refined the prototype and is running the experiments. Early pilot runs support post-training retention over immediate deletion; full paired evaluations are currently underway.</p>
 <figure class="project-figure">
-    <img src="/images/memturn-fig1.png" alt="Overview of MemTurn: USE consolidates active memories into LoRA while keeping them retrievable; DISUSE compresses cold unretrieved memories without training." loading="lazy" />
+    <img src="/images/memturn-fig1.svg" alt="Overview of MemTurn: USE consolidates active memories into LoRA while keeping them retrievable; DISUSE compresses cold unretrieved memories without training." loading="lazy" />
     <figcaption><strong>Figure 1:</strong> Overview of MemTurn. Every <em>B</em> tasks, USE consolidates active entries, reinforces one high-coverage summary into LoRA, and keeps it retrievable; every <em>qB</em> tasks, DISUSE compresses cold, unretrieved entries to at most half their token budget without training.</figcaption>
 </figure>
 
 <p><a href="/papers/memturn-preprint.pdf">Draft preprint (PDF)</a> · <a href="https://github.com/RuneTan/MemTurn">MemTurn (GitHub)</a></p>
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke, Nikhef / University of Amsterdam</em></p>
-<p>I built a modular LangGraph agentic workflow supporting unified local and API LLM backends that translates particle-physics requests into MadGraph and Pythia 8 simulations, uses five independent automated checkers and native card review to catch configuration errors and resolve ambiguous physics choices, and delivers verified parton-level (LHE) and particle-level (HepMC2) event samples with analysis outputs. On a 17-task benchmark constructed from ATLAS Monte Carlo job options, the workflow achieved a <strong>94.1% success rate</strong> with a simulated user, and ablation studies showed that automated validation gates improved task success.</p>
+<p>I built a modular LangGraph agentic workflow supporting unified local and API LLM backends that translates particle-physics requests into MadGraph and Pythia 8 simulations, uses five independent automated validation gates and native card review to catch configuration errors and resolve ambiguous physics choices, and delivers verified parton-level (LHE) and particle-level (HepMC2) event samples with analysis outputs. On a <strong>24-task particle-level benchmark</strong> (<code>mg5-pythia8-24-v3</code>) built from ATLAS Monte Carlo job options and graded independently on hard-process, shower, and fiducial physics checks, paired ablations achieved <strong>23/24 physics passes (95.8%)</strong> with <strong>0 silent physics failures</strong> when validation gates were enabled (vs. 22/24 with 1 silent physics failure without gates), while reducing token usage by <strong>12.8%</strong> on shared-pass cases. Modular refactoring and a single default native-card review further reduced token consumption on shared-pass tasks by <strong>~71%</strong> (4.27M → 1.23M tokens) at the same 23/24 pass rate.</p>
+<figure class="project-figure">
+    <img src="/images/smeft-workflow-fig.svg" alt="Overview of the SMEFT agentic simulation workflow: a LangGraph planner drafts native MadGraph/Pythia 8 cards checked by five automated validation gates, routing verified runs to delivery and failed checks to bounded repair or human review." loading="lazy" />
+    <figcaption><strong>Figure 2:</strong> Overview of the SMEFT agentic simulation workflow. The planner drafts native MadGraph/Pythia 8 cards using SMEFTsim UFO metadata and experience memory; five automated validation gates check environment, specification, cards, samples, and memory admission, routing verified runs to LHE/HepMC2 delivery and failures to bounded repair or human review.</figcaption>
+</figure>
+
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial</a></p>
 <h2 id="future-research-directions">Future Research Directions</h2>
 <h3 id="fitnessutility-alignment-in-evolving-language-agents">Fitness–Utility Alignment in Evolving Language Agents</h3>
