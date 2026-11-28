@@ -320,7 +320,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <div class="project-split">
     <figure class="project-figure project-figure-compact">
         <img src="/images/memturn-fig1.svg" alt="Overview of MemTurn: USE consolidates active memories into LoRA while keeping them retrievable; DISUSE compresses cold unretrieved memories without training." loading="lazy" />
-        <figcaption><strong>Figure 1:</strong> Overview of MemTurn. Every <em>B</em> tasks, USE consolidates active entries, reinforces one high-coverage summary into LoRA, and keeps it retrievable; every <em>qB</em> tasks, DISUSE compresses cold, unretrieved entries to at most half their token budget without training.</figcaption>
+        <figcaption><strong>Figure 1:</strong> Overview of MemTurn&rsquo;s use-and-disuse memory lifecycle.</figcaption>
     </figure>
     <div class="project-split-body">
 
@@ -334,8 +334,8 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke, Nikhef / University of Amsterdam</em></p>
 <p>I built a modular LangGraph agentic workflow supporting unified local and API LLM backends that translates particle-physics requests into MadGraph and Pythia 8 simulations, uses five independent automated validation gates and native card review to catch configuration errors and resolve ambiguous physics choices, and delivers verified parton-level (LHE) and particle-level (HepMC2) event samples with analysis outputs. On a <strong>24-task particle-level benchmark</strong> (<code>mg5-pythia8-24-v3</code>) built from ATLAS Monte Carlo job options and graded independently on hard-process, shower, and fiducial physics checks, paired ablations achieved <strong>23/24 physics passes (95.8%)</strong> with <strong>0 silent physics failures</strong> when validation gates were enabled (vs. 22/24 with 1 silent physics failure without gates), while reducing token usage by <strong>12.8%</strong> on shared-pass cases. Modular refactoring and a single default native-card review further reduced token consumption on shared-pass tasks by <strong>~71%</strong> (4.27M → 1.23M tokens) at the same 23/24 pass rate.</p>
 <figure class="project-figure">
-    <img src="/images/smeft-workflow-fig.svg" alt="Four-stage serial pipeline of the SMEFT agentic simulation workflow: Plan &amp; Spec, Native Cards, Run &amp; Shower, and Deliver, guarded by five automated validation gates with a bounded repair/human review loop and TaskStore provenance logs." loading="lazy" />
-    <figcaption><strong>Figure 2:</strong> Serial pipeline of the SMEFT agentic simulation workflow. A physics request progresses through four guarded stages—Plan &amp; Spec (G1–G2), Native Cards &amp; Review (G3), MadGraph/Pythia 8 Run &amp; Shower (G4), and Delivery &amp; Memory Admission (G5)—with bounded stage repair / human review on gate mismatches and full TaskStore provenance logging.</figcaption>
+    <img src="/images/smeft-workflow-fig.svg?v=2" alt="Four-stage serial pipeline of the SMEFT agentic simulation workflow: Plan &amp; Spec, Native Cards, Run &amp; Shower, and Deliver, guarded by five automated validation gates with a bounded repair/human review loop and TaskStore provenance logs." loading="lazy" />
+    <figcaption><strong>Figure 2:</strong> Four-stage serial pipeline of the SMEFT agentic workflow.</figcaption>
 </figure>
 
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial</a></p>
