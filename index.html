@@ -280,6 +280,64 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .project-split-body > p:last-child {
                 margin-bottom: 0;
             }
+            .project-fig-table {
+                display: grid;
+                grid-template-columns: minmax(320px, 455px) minmax(290px, 1fr);
+                gap: 1.5rem;
+                align-items: start;
+                margin: 0.9rem 0 1.15rem;
+            }
+            .project-fig-table .project-figure {
+                margin: 0;
+            }
+            .project-fig-table .project-figure img {
+                max-width: 100%;
+            }
+            .project-table-wrap {
+                overflow-x: auto;
+            }
+            .project-table-wrap table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.86rem;
+                line-height: 1.45;
+                border-top: 1.8px solid currentColor;
+                border-bottom: 1.8px solid currentColor;
+                margin: 0;
+            }
+            .project-table-wrap th,
+            .project-table-wrap td {
+                padding: 0.42rem 0.45rem;
+                text-align: left;
+                border: none;
+                white-space: nowrap;
+            }
+            .project-table-wrap th:not(:first-child),
+            .project-table-wrap td:not(:first-child) {
+                text-align: right;
+            }
+            .project-table-wrap thead tr {
+                border-bottom: 1px solid rgba(127, 127, 127, 0.55);
+            }
+            .project-table-wrap tbody tr:not(:last-child) {
+                border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+            }
+            .project-table-wrap .table-caption {
+                margin: 0.5rem 0 0;
+                font-size: 0.84em;
+                color: #6c757d;
+                line-height: 1.48;
+            }
+            @media (max-width: 880px) {
+                .project-fig-table {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 1rem;
+                }
+                .project-fig-table .project-figure,
+                .project-table-wrap {
+                    max-width: min(100%, 480px);
+                }
+            }
             @media (max-width: 768px) {
                 .project-split {
                     grid-template-columns: minmax(0, 1fr);
@@ -289,7 +347,8 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     max-width: min(100%, 360px);
                 }
             }
-            html[data-theme="dark"] .project-figure figcaption {
+            html[data-theme="dark"] .project-figure figcaption,
+            html[data-theme="dark"] .project-table-wrap .table-caption {
                 color: #9aa3ad;
             }
         </style>
@@ -319,24 +378,61 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p><em>Manuscript in preparation for ACL 2027 · Collaborator: Meng Bi</em></p>
 <div class="project-split">
     <figure class="project-figure project-figure-compact">
-        <img src="/images/memturn-fig1.svg" alt="Overview of MemTurn: USE consolidates active memories into LoRA while keeping them retrievable; DISUSE compresses cold unretrieved memories without training." loading="lazy" />
+        <img src="/images/memturn-fig1.svg" alt="Overview of MemTurn: USE consolidates active memories into LoRA; DISUSE compresses cold unretrieved memories without training." loading="lazy" />
         <figcaption><strong>Figure 1:</strong> Overview of MemTurn&rsquo;s use-and-disuse memory lifecycle.</figcaption>
     </figure>
     <div class="project-split-body">
 
-<p>I proposed MemTurn and built the initial prototype to coordinate external memory and LoRA parameter updates under fixed memory and compute budgets; together with Meng Bi, I introduced the <em>use-and-disuse</em> framing. On a regular cycle, <strong>USE</strong> consolidates active entries, selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning, and marks them as trained while keeping them retrievable. On a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved memories without training to prevent memory bloat while protecting plasticity.</p>
-<p>I designed the evaluation protocol and metrics—cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>), stability (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>), and plasticity (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>)—on ScienceWorld and Database Exploration over Qwen3-8B, while Meng Bi refined the prototype and is running the experiments. Early pilot runs support post-training retention over immediate deletion; full paired evaluations are currently underway.</p>
-<p><a href="/papers/memturn-preprint.pdf">Draft preprint (PDF)</a> · <a href="https://github.com/RuneTan/MemTurn">MemTurn (GitHub)</a></p>
+<p>I proposed MemTurn and built the initial prototype to coordinate external memory maintenance and LoRA parameter updates under fixed memory and compute budgets, co-introducing the <em>use-and-disuse</em> framing with Meng Bi. On a regular cycle, <strong>USE</strong> consolidates active memories and selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning; on a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved entries without training to prevent memory bloat while protecting plasticity.</p>
+<p>I also designed the continual evaluation protocol and metrics (cumulative utility <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>, stability <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>, and plasticity <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>) on ScienceWorld and Database Exploration over Qwen3-8B. Full benchmark evaluations are currently underway.</p>
+<p><a href="/papers/memturn-preprint.pdf">Draft preprint (PDF)</a></p>
     </div>
 </div>
 
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke, Nikhef / University of Amsterdam</em></p>
-<p>I built a modular LangGraph agentic workflow supporting unified local and API LLM backends that translates particle-physics requests into MadGraph and Pythia 8 simulations, uses five independent automated validation gates and native card review to catch configuration errors and resolve ambiguous physics choices, and delivers verified parton-level (LHE) and particle-level (HepMC2) event samples with analysis outputs. On a <strong>24-task particle-level benchmark</strong> (<code>mg5-pythia8-24-v3</code>) built from ATLAS Monte Carlo job options and graded independently on hard-process, shower, and fiducial physics checks, paired ablations achieved <strong>23/24 physics passes (95.8%)</strong> with <strong>0 silent physics failures</strong> when validation gates were enabled (vs. 22/24 with 1 silent physics failure without gates), while reducing token usage by <strong>12.8%</strong> on shared-pass cases. Modular refactoring and a single default native-card review further reduced token consumption on shared-pass tasks by <strong>~71%</strong> (4.27M → 1.23M tokens) at the same 23/24 pass rate.</p>
-<figure class="project-figure">
-    <img src="/images/smeft-workflow-fig.svg?v=2" alt="Four-stage serial pipeline of the SMEFT agentic simulation workflow: Plan &amp; Spec, Native Cards, Run &amp; Shower, and Deliver, guarded by five automated validation gates with a bounded repair/human review loop and TaskStore provenance logs." loading="lazy" />
-    <figcaption><strong>Figure 2:</strong> Four-stage serial pipeline of the SMEFT agentic workflow.</figcaption>
-</figure>
+<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph and Pythia 8 simulations, using five automated validation gates and native card review to catch configuration errors, resolve ambiguous physics choices, and deliver verified particle-level <strong>HepMC2</strong> files. With AI assistance, I constructed a <strong>24-task particle-level benchmark</strong> (<code>mg5-pythia8-24-v3</code>) from ATLAS Monte Carlo job options, on which the full workflow achieves a <strong>23/24 (95.8%) physics pass rate</strong>. Paired ablations confirm that disabling the validation gates lowers accuracy, triggers a silent physics failure, and increases token usage (Table 1).</p>
+<div class="project-fig-table">
+    <figure class="project-figure">
+        <img src="/images/smeft-workflow-fig.svg?v=3" alt="Simplified four-stage serial pipeline of the SMEFT agentic workflow: Plan, Cards, Simulate, and Deliver HepMC2, guarded by Gates G1 to G5 with bounded repair/human review and memory admission." loading="lazy" />
+        <figcaption><strong>Figure 2:</strong> Four-stage serial pipeline of the SMEFT agentic workflow.</figcaption>
+    </figure>
+    <div class="project-table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th style="text-align:right">Pass Rate</th>
+<th style="text-align:right">Silent Fails</th>
+<th style="text-align:right">Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full (gates on)</strong></td>
+<td style="text-align:right"><strong>23/24 (95.8%)</strong></td>
+<td style="text-align:right"><strong>0</strong></td>
+<td style="text-align:right"><strong>1.17M</strong>¹</td>
+</tr>
+<tr>
+<td>Ablation (gates off)</td>
+<td style="text-align:right">22/24 (91.7%)</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1.34M¹</td>
+</tr>
+<tr>
+<td>Pre-refactor (gates on)</td>
+<td style="text-align:right">23/24 (95.8%)</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4.27M²</td>
+</tr>
+</tbody>
+</table>
+
+        <p class="table-caption"><strong>Table 1:</strong> Benchmark v3 results (24 tasks, <code>deepseek-flash</code>). ¹21 shared-pass cases (−12.8% with gates); ²22 shared-pass cases vs. 1.23M post-refactor (−71%).</p>
+    </div>
+</div>
 
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial</a></p>
 <h2 id="future-research-directions">Future Research Directions</h2>
