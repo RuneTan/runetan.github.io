@@ -266,9 +266,9 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-split {
                 display: grid;
-                grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
-                gap: 1.5rem;
-                align-items: start;
+                grid-template-columns: minmax(190px, 224px) minmax(0, 1fr);
+                gap: 1.4rem;
+                align-items: stretch;
                 margin: 0.75rem 0 1.25rem;
             }
             .project-split .project-figure {
@@ -276,25 +276,40 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-split .project-figure img {
                 max-width: 100%;
+                padding: 0.35rem;
+            }
+            .project-split-body {
+                display: flex;
+                flex-direction: column;
             }
             .project-split-body > p:last-child {
+                margin-top: auto;
                 margin-bottom: 0;
             }
             .project-fig-table {
                 display: grid;
-                grid-template-columns: minmax(340px, 495px) minmax(260px, 1fr);
+                grid-template-columns: minmax(300px, 415px) minmax(250px, 1fr);
                 gap: 1.5rem;
-                align-items: start;
+                align-items: stretch;
                 margin: 0.9rem 0 1.15rem;
             }
             .project-fig-table .project-figure {
                 margin: 0;
+                display: flex;
+                flex-direction: column;
             }
             .project-fig-table .project-figure img {
                 max-width: 100%;
+                padding: 0.35rem;
+            }
+            .project-fig-table .project-figure figcaption {
+                margin-top: auto;
+                padding-top: 0.45rem;
             }
             .project-table-wrap {
                 overflow-x: auto;
+                display: flex;
+                flex-direction: column;
             }
             .project-table-wrap table {
                 width: 100%;
@@ -307,7 +322,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-table-wrap th,
             .project-table-wrap td {
-                padding: 0.42rem 0.45rem;
+                padding: 0.52rem 0.5rem;
                 text-align: left;
                 border: none;
                 white-space: nowrap;
@@ -323,7 +338,8 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 border-bottom: 1px solid rgba(127, 127, 127, 0.18);
             }
             .project-table-wrap .table-caption {
-                margin: 0.5rem 0 0;
+                margin: auto 0 0;
+                padding-top: 0.45rem;
                 font-size: 0.84em;
                 color: #6c757d;
                 line-height: 1.48;
@@ -335,7 +351,12 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 }
                 .project-fig-table .project-figure,
                 .project-table-wrap {
-                    max-width: min(100%, 480px);
+                    max-width: min(100%, 440px);
+                }
+                .project-table-wrap .table-caption,
+                .project-fig-table .project-figure figcaption {
+                    margin-top: 0.45rem;
+                    padding-top: 0;
                 }
             }
             @media (max-width: 768px) {
@@ -344,7 +365,10 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     gap: 0.9rem;
                 }
                 .project-split .project-figure img {
-                    max-width: min(100%, 360px);
+                    max-width: min(100%, 300px);
+                }
+                .project-split-body > p:last-child {
+                    margin-top: 0;
                 }
             }
             html[data-theme="dark"] .project-figure figcaption,
@@ -384,7 +408,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     <div class="project-split-body">
 
 <p>I designed MemTurn and built the initial prototype to coordinate external memory maintenance and LoRA parameter updates under fixed memory and compute budgets, co-introducing the <em>use-and-disuse</em> framing with Meng Bi. On a regular cycle, <strong>USE</strong> consolidates active memories and selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning; on a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved entries without training to prevent memory bloat while protecting plasticity.</p>
-<p>For evaluation, I set up the continual learning protocol on ScienceWorld and Database Exploration over Qwen3-8B and defined three metrics: cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>), stability (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>), and plasticity (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>). Full benchmark evaluations are currently underway.</p>
+<p>For evaluation, I designed three continual learning metrics (cumulative utility <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>, stability <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>, and plasticity <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>) and built the testing protocol around them on ScienceWorld and Database Exploration over Qwen3-8B. Full benchmark evaluations are currently underway.</p>
 <p><a href="/papers/memturn-preprint.pdf">Draft preprint (PDF)</a></p>
     </div>
 </div>
@@ -394,7 +418,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph and Pythia 8 simulations, using automated validation gates and native card review to catch configuration errors, resolve ambiguous physics choices, and deliver verified particle-level <strong>HepMC2</strong> files. Using Astra 6.2 and Gemini 4 Neon, I constructed and validated a <strong>24-task particle-level benchmark</strong> (<code>mg5-pythia8-24-v3</code>) from ATLAS Monte Carlo job options, on which the full workflow achieves a <strong>23/24 (95.8%) physics pass rate</strong>. Paired ablations confirm that disabling the validation gates lowers accuracy, triggers a silent physics failure, and increases token usage (Table 1).</p>
 <div class="project-fig-table">
     <figure class="project-figure">
-        <img src="/images/smeft-workflow-fig.svg?v=4" alt="Color-coded serial pipeline of the SMEFT agentic workflow: Request (NL/JSON) through Plan &amp; Spec, Cards, and Simulate (MadGraph 2.9, LHE, Pythia 8.3) to HepMC2 delivery, with explicit validation gates, bounded repair/human review, and optional experience memory." loading="lazy" />
+        <img src="/images/smeft-workflow-fig.svg?v=5" alt="Color-coded serial pipeline of the SMEFT agentic workflow: Request (NL/JSON) through Plan &amp; Spec, Cards, and Simulate (MadGraph 2.9, LHE, Pythia 8.3) to HepMC2 delivery, with explicit validation gates and bounded repair/human review." loading="lazy" />
         <figcaption><strong>Figure 2:</strong> Serial pipeline of the SMEFT agentic workflow.</figcaption>
     </figure>
     <div class="project-table-wrap">

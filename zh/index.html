@@ -266,9 +266,9 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-split {
                 display: grid;
-                grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
-                gap: 1.5rem;
-                align-items: start;
+                grid-template-columns: minmax(190px, 224px) minmax(0, 1fr);
+                gap: 1.4rem;
+                align-items: stretch;
                 margin: 0.75rem 0 1.25rem;
             }
             .project-split .project-figure {
@@ -276,25 +276,40 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-split .project-figure img {
                 max-width: 100%;
+                padding: 0.35rem;
+            }
+            .project-split-body {
+                display: flex;
+                flex-direction: column;
             }
             .project-split-body > p:last-child {
+                margin-top: auto;
                 margin-bottom: 0;
             }
             .project-fig-table {
                 display: grid;
-                grid-template-columns: minmax(340px, 495px) minmax(260px, 1fr);
+                grid-template-columns: minmax(300px, 415px) minmax(250px, 1fr);
                 gap: 1.5rem;
-                align-items: start;
+                align-items: stretch;
                 margin: 0.9rem 0 1.15rem;
             }
             .project-fig-table .project-figure {
                 margin: 0;
+                display: flex;
+                flex-direction: column;
             }
             .project-fig-table .project-figure img {
                 max-width: 100%;
+                padding: 0.35rem;
+            }
+            .project-fig-table .project-figure figcaption {
+                margin-top: auto;
+                padding-top: 0.45rem;
             }
             .project-table-wrap {
                 overflow-x: auto;
+                display: flex;
+                flex-direction: column;
             }
             .project-table-wrap table {
                 width: 100%;
@@ -307,7 +322,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-table-wrap th,
             .project-table-wrap td {
-                padding: 0.42rem 0.45rem;
+                padding: 0.52rem 0.5rem;
                 text-align: left;
                 border: none;
                 white-space: nowrap;
@@ -323,7 +338,8 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 border-bottom: 1px solid rgba(127, 127, 127, 0.18);
             }
             .project-table-wrap .table-caption {
-                margin: 0.5rem 0 0;
+                margin: auto 0 0;
+                padding-top: 0.45rem;
                 font-size: 0.84em;
                 color: #6c757d;
                 line-height: 1.48;
@@ -335,7 +351,12 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 }
                 .project-fig-table .project-figure,
                 .project-table-wrap {
-                    max-width: min(100%, 480px);
+                    max-width: min(100%, 440px);
+                }
+                .project-table-wrap .table-caption,
+                .project-fig-table .project-figure figcaption {
+                    margin-top: 0.45rem;
+                    padding-top: 0;
                 }
             }
             @media (max-width: 768px) {
@@ -344,7 +365,10 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     gap: 0.9rem;
                 }
                 .project-split .project-figure img {
-                    max-width: min(100%, 360px);
+                    max-width: min(100%, 300px);
+                }
+                .project-split-body > p:last-child {
+                    margin-top: 0;
                 }
             }
             html[data-theme="dark"] .project-figure figcaption,
@@ -384,7 +408,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     <div class="project-split-body">
 
 <p>我设计了 MemTurn 框架并搭建了初始原型，在固定记忆和算力预算下将外部记忆维护与 LoRA 参数更新统一到同一套生命周期中，并与合作者 Meng Bi 共同引入“用进废退”的概念来刻画这一机制。在常规周期上，<strong>USE</strong> 对活跃记忆进行归纳，筛选跨任务高覆盖率的经验并通过混合监督微调进 LoRA；在较慢周期上，<strong>DISUSE</strong> 对长期未被检索的冷记忆做免训练压缩，在抑制记忆膨胀的同时保护模型可塑性。</p>
-<p>在评估方面，我基于 Qwen3-8B 在 ScienceWorld 和 Database Exploration 上制定了持续学习测试方案，并定义了累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）三项指标。目前完整基准实验正在进行中。</p>
+<p>在评估方面，我设计了累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）三项指标，并围绕这些指标基于 Qwen3-8B 在 ScienceWorld 和 Database Exploration 上制定了持续学习测试方案。目前完整基准实验正在进行中。</p>
 <p><a href="/papers/memturn-preprint.pdf">预览稿（PDF）</a></p>
     </div>
 </div>
@@ -394,7 +418,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过自动校验门控与原生配置卡片审核（native card review）及时拦截配置错误、澄清模糊物理选项，并交付经校验的粒子级 <strong>HepMC2</strong> 文件。我借助 Astra 6.2 和 Gemini 4 Neon，基于 ATLAS 蒙特卡洛生成配置（Job Options）构建并校验了 <strong>24 题粒子级基准测试</strong>（<code>mg5-pythia8-24-v3</code>），完整工作流取得了 <strong>23/24（95.8%）的物理通过率</strong>；配对消融实验表明，去掉校验门控不仅会降低通过率、增加 token 消耗，还会触发静默物理错误（表 1）。</p>
 <div class="project-fig-table">
     <figure class="project-figure">
-        <img src="/images/smeft-workflow-fig.svg?v=4" alt="按模块语义着色的 SMEFT 智能体模拟工作流串行图：物理需求依次经过规划与规格校验、卡片审核、MadGraph 与 Pythia 8 模拟并交付 HepMC2，配备显式校验门控、有界修复与人工审核及可选经验记忆回流。" loading="lazy" />
+        <img src="/images/smeft-workflow-fig.svg?v=5" alt="按模块语义着色的 SMEFT 智能体模拟工作流串行图：物理需求依次经过规划与规格校验、卡片审核、MadGraph 与 Pythia 8 模拟并交付 HepMC2，配备显式校验门控与有界修复和人工审核闭环。" loading="lazy" />
         <figcaption><strong>图 2：</strong> SMEFT 智能体模拟工作流串行架构。</figcaption>
     </figure>
     <div class="project-table-wrap">
