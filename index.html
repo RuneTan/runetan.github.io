@@ -282,7 +282,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-fig-table {
                 display: grid;
-                grid-template-columns: minmax(320px, 455px) minmax(290px, 1fr);
+                grid-template-columns: minmax(340px, 495px) minmax(260px, 1fr);
                 gap: 1.5rem;
                 align-items: start;
                 margin: 0.9rem 0 1.15rem;
@@ -383,19 +383,19 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     </figure>
     <div class="project-split-body">
 
-<p>I proposed MemTurn and built the initial prototype to coordinate external memory maintenance and LoRA parameter updates under fixed memory and compute budgets, co-introducing the <em>use-and-disuse</em> framing with Meng Bi. On a regular cycle, <strong>USE</strong> consolidates active memories and selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning; on a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved entries without training to prevent memory bloat while protecting plasticity.</p>
-<p>I also designed the continual evaluation protocol and metrics (cumulative utility <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>, stability <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>, and plasticity <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>) on ScienceWorld and Database Exploration over Qwen3-8B. Full benchmark evaluations are currently underway.</p>
+<p>I designed MemTurn and built the initial prototype to coordinate external memory maintenance and LoRA parameter updates under fixed memory and compute budgets, co-introducing the <em>use-and-disuse</em> framing with Meng Bi. On a regular cycle, <strong>USE</strong> consolidates active memories and selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning; on a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved entries without training to prevent memory bloat while protecting plasticity.</p>
+<p>For evaluation, I set up the continual learning protocol on ScienceWorld and Database Exploration over Qwen3-8B and defined three metrics: cumulative utility (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>), stability (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>), and plasticity (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>). Full benchmark evaluations are currently underway.</p>
 <p><a href="/papers/memturn-preprint.pdf">Draft preprint (PDF)</a></p>
     </div>
 </div>
 
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke, Nikhef / University of Amsterdam</em></p>
-<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph and Pythia 8 simulations, using five automated validation gates and native card review to catch configuration errors, resolve ambiguous physics choices, and deliver verified particle-level <strong>HepMC2</strong> files. With AI assistance, I constructed a <strong>24-task particle-level benchmark</strong> (<code>mg5-pythia8-24-v3</code>) from ATLAS Monte Carlo job options, on which the full workflow achieves a <strong>23/24 (95.8%) physics pass rate</strong>. Paired ablations confirm that disabling the validation gates lowers accuracy, triggers a silent physics failure, and increases token usage (Table 1).</p>
+<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph and Pythia 8 simulations, using automated validation gates and native card review to catch configuration errors, resolve ambiguous physics choices, and deliver verified particle-level <strong>HepMC2</strong> files. Using Astra 6.2 and Gemini 4 Neon, I constructed and validated a <strong>24-task particle-level benchmark</strong> (<code>mg5-pythia8-24-v3</code>) from ATLAS Monte Carlo job options, on which the full workflow achieves a <strong>23/24 (95.8%) physics pass rate</strong>. Paired ablations confirm that disabling the validation gates lowers accuracy, triggers a silent physics failure, and increases token usage (Table 1).</p>
 <div class="project-fig-table">
     <figure class="project-figure">
-        <img src="/images/smeft-workflow-fig.svg?v=3" alt="Simplified four-stage serial pipeline of the SMEFT agentic workflow: Plan, Cards, Simulate, and Deliver HepMC2, guarded by Gates G1 to G5 with bounded repair/human review and memory admission." loading="lazy" />
-        <figcaption><strong>Figure 2:</strong> Four-stage serial pipeline of the SMEFT agentic workflow.</figcaption>
+        <img src="/images/smeft-workflow-fig.svg?v=4" alt="Color-coded serial pipeline of the SMEFT agentic workflow: Request (NL/JSON) through Plan &amp; Spec, Cards, and Simulate (MadGraph 2.9, LHE, Pythia 8.3) to HepMC2 delivery, with explicit validation gates, bounded repair/human review, and optional experience memory." loading="lazy" />
+        <figcaption><strong>Figure 2:</strong> Serial pipeline of the SMEFT agentic workflow.</figcaption>
     </figure>
     <div class="project-table-wrap">
 
@@ -404,7 +404,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <tr>
 <th>Configuration</th>
 <th style="text-align:right">Pass Rate</th>
-<th style="text-align:right">Silent Fails</th>
 <th style="text-align:right">Tokens</th>
 </tr>
 </thead>
@@ -412,25 +411,22 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <tr>
 <td><strong>Full (gates on)</strong></td>
 <td style="text-align:right"><strong>23/24 (95.8%)</strong></td>
-<td style="text-align:right"><strong>0</strong></td>
-<td style="text-align:right"><strong>1.17M</strong>¹</td>
+<td style="text-align:right"><strong>1.17M</strong></td>
 </tr>
 <tr>
 <td>Ablation (gates off)</td>
 <td style="text-align:right">22/24 (91.7%)</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">1.34M¹</td>
+<td style="text-align:right">1.34M</td>
 </tr>
 <tr>
 <td>Pre-refactor (gates on)</td>
 <td style="text-align:right">23/24 (95.8%)</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">4.27M²</td>
+<td style="text-align:right">4.27M</td>
 </tr>
 </tbody>
 </table>
 
-        <p class="table-caption"><strong>Table 1:</strong> Benchmark v3 results (24 tasks, <code>deepseek-flash</code>). ¹21 shared-pass cases (−12.8% with gates); ²22 shared-pass cases vs. 1.23M post-refactor (−71%).</p>
+        <p class="table-caption"><strong>Table 1:</strong> Benchmark v3 results (24 particle-level tasks, <code>deepseek-flash</code>).</p>
     </div>
 </div>
 

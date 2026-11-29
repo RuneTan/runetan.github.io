@@ -282,7 +282,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .project-fig-table {
                 display: grid;
-                grid-template-columns: minmax(320px, 455px) minmax(290px, 1fr);
+                grid-template-columns: minmax(340px, 495px) minmax(260px, 1fr);
                 gap: 1.5rem;
                 align-items: start;
                 margin: 0.9rem 0 1.15rem;
@@ -383,19 +383,19 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     </figure>
     <div class="project-split-body">
 
-<p>我提出了 MemTurn 框架并搭建了初始原型，用于在固定记忆和算力预算下将外部记忆维护与 LoRA 参数更新统一到同一套生命周期中，并与合作者 Meng Bi 共同引入“用进废退”的概念来刻画这一机制。在常规周期上，<strong>USE</strong> 对活跃记忆进行归纳，筛选跨任务高覆盖率的经验并通过混合监督微调进 LoRA；在较慢周期上，<strong>DISUSE</strong> 对长期未被检索的冷记忆做免训练压缩，在抑制记忆膨胀的同时保护模型可塑性。</p>
-<p>我同时设计了围绕 ScienceWorld 与 Database Exploration（基于 Qwen3-8B）的持续学习评估协议及累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）指标。目前完整的基准评估实验正在进行中。</p>
+<p>我设计了 MemTurn 框架并搭建了初始原型，在固定记忆和算力预算下将外部记忆维护与 LoRA 参数更新统一到同一套生命周期中，并与合作者 Meng Bi 共同引入“用进废退”的概念来刻画这一机制。在常规周期上，<strong>USE</strong> 对活跃记忆进行归纳，筛选跨任务高覆盖率的经验并通过混合监督微调进 LoRA；在较慢周期上，<strong>DISUSE</strong> 对长期未被检索的冷记忆做免训练压缩，在抑制记忆膨胀的同时保护模型可塑性。</p>
+<p>在评估方面，我基于 Qwen3-8B 在 ScienceWorld 和 Database Exploration 上制定了持续学习测试方案，并定义了累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）三项指标。目前完整基准实验正在进行中。</p>
 <p><a href="/papers/memturn-preprint.pdf">预览稿（PDF）</a></p>
     </div>
 </div>
 
 <h3 id="面向-lhc-的-smeft-事件生成智能体-ai-工作流">面向 LHC 的 SMEFT 事件生成：智能体 AI 工作流</h3>
 <p><em>硕士论文项目 · 进行中 · 导师：Wouter Verkerke 教授，Nikhef / 阿姆斯特丹大学</em></p>
-<p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过 5 个自动校验门控与原生配置卡片审核（native card review）及时拦截配置错误、澄清模糊物理选项，并交付经校验的粒子级 <strong>HepMC2</strong> 文件。我借助 AI 助手，基于 ATLAS 蒙特卡洛生成配置（Job Options）构建了 <strong>24 题粒子级基准测试</strong>（<code>mg5-pythia8-24-v3</code>），完整工作流取得了 <strong>23/24（95.8%）的物理通过率</strong>；配对消融实验表明，去掉校验门控不仅会降低通过率、增加 token 消耗，还会触发静默物理错误（表 1）。</p>
+<p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过自动校验门控与原生配置卡片审核（native card review）及时拦截配置错误、澄清模糊物理选项，并交付经校验的粒子级 <strong>HepMC2</strong> 文件。我借助 Astra 6.2 和 Gemini 4 Neon，基于 ATLAS 蒙特卡洛生成配置（Job Options）构建并校验了 <strong>24 题粒子级基准测试</strong>（<code>mg5-pythia8-24-v3</code>），完整工作流取得了 <strong>23/24（95.8%）的物理通过率</strong>；配对消融实验表明，去掉校验门控不仅会降低通过率、增加 token 消耗，还会触发静默物理错误（表 1）。</p>
 <div class="project-fig-table">
     <figure class="project-figure">
-        <img src="/images/smeft-workflow-fig.svg?v=3" alt="简化后的 SMEFT 智能体模拟工作流四阶段串行流水线：规划、卡片审核、模拟与交付 HepMC2，配备 G1 至 G5 校验门控、有界修复与人工审核及记忆回流。" loading="lazy" />
-        <figcaption><strong>图 2：</strong> SMEFT 智能体模拟工作流的四阶段串行流水线。</figcaption>
+        <img src="/images/smeft-workflow-fig.svg?v=4" alt="按模块语义着色的 SMEFT 智能体模拟工作流串行图：物理需求依次经过规划与规格校验、卡片审核、MadGraph 与 Pythia 8 模拟并交付 HepMC2，配备显式校验门控、有界修复与人工审核及可选经验记忆回流。" loading="lazy" />
+        <figcaption><strong>图 2：</strong> SMEFT 智能体模拟工作流串行架构。</figcaption>
     </figure>
     <div class="project-table-wrap">
 
@@ -404,7 +404,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <tr>
 <th>配置</th>
 <th style="text-align:right">通过率</th>
-<th style="text-align:right">静默错误</th>
 <th style="text-align:right">Token</th>
 </tr>
 </thead>
@@ -412,25 +411,22 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <tr>
 <td><strong>完整工作流（开控）</strong></td>
 <td style="text-align:right"><strong>23/24 (95.8%)</strong></td>
-<td style="text-align:right"><strong>0</strong></td>
-<td style="text-align:right"><strong>1.17M</strong>¹</td>
+<td style="text-align:right"><strong>1.17M</strong></td>
 </tr>
 <tr>
 <td>消融（关控）</td>
 <td style="text-align:right">22/24 (91.7%)</td>
-<td style="text-align:right">1</td>
-<td style="text-align:right">1.34M¹</td>
+<td style="text-align:right">1.34M</td>
 </tr>
 <tr>
 <td>重构前（开控）</td>
 <td style="text-align:right">23/24 (95.8%)</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">4.27M²</td>
+<td style="text-align:right">4.27M</td>
 </tr>
 </tbody>
 </table>
 
-        <p class="table-caption"><strong>表 1：</strong> Benchmark v3（24 题，<code>deepseek-flash</code>）结果。¹21 题共同通过对比（开控省 12.8%）；²22 题共同通过对比重构后 1.23M（省 71%）。</p>
+        <p class="table-caption"><strong>表 1：</strong> Benchmark v3（24 题粒子级测试，<code>deepseek-flash</code>）结果。</p>
     </div>
 </div>
 
