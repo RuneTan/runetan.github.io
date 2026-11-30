@@ -415,7 +415,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
 <h3 id="面向-lhc-的-smeft-事件生成智能体-ai-工作流">面向 LHC 的 SMEFT 事件生成：智能体 AI 工作流</h3>
 <p><em>硕士论文项目 · 进行中 · 导师：Wouter Verkerke 教授，Nikhef &amp; 阿姆斯特丹大学</em></p>
-<p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过自动校验门控与原生配置卡片审核（native card review）及时拦截配置错误、澄清模糊物理选项，并交付经校验的粒子级 <strong>HepMC2</strong> 文件。我借助 Astra 6.2 和 Gemini 4 Neon，基于 ATLAS 蒙特卡洛生成配置（Job Options）构建并校验了 <strong>24 题粒子级基准测试</strong>（<code>mg5-pythia8-24-v3</code>），完整工作流取得了 <strong>23/24（95.8%）的物理通过率</strong>；配对消融实验表明，去掉校验门控不仅会降低通过率、增加 token 消耗，还会触发静默物理错误（表 1）。</p>
+<p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过自动校验门控与原生配置卡片审核（native card review）及时拦截配置错误、澄清模糊物理选项，并交付经校验的粒子级 <strong>HepMC2</strong> 文件。我借助 Astra 6.2 和 Gemini 4 Neon，基于 ATLAS 蒙特卡洛生成配置（Job Options）构建并校验了 <strong>24 题粒子级基准测试</strong>，完整工作流取得了 <strong>23/24（95.8%）的物理通过率</strong>；配对消融实验表明，去掉校验门控不仅会降低通过率、增加 token 消耗，还会触发静默物理错误（表 1）。</p>
 <div class="project-fig-table">
     <figure class="project-figure">
         <img src="/images/smeft-workflow-fig.svg?v=5" alt="按模块语义着色的 SMEFT 智能体模拟工作流串行图：物理需求依次经过规划与规格校验、卡片审核、MadGraph 与 Pythia 8 模拟并交付 HepMC2，配备显式校验门控与有界修复和人工审核闭环。" loading="lazy" />
