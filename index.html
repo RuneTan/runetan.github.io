@@ -284,7 +284,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 flex-direction: column;
             }
             .project-split-body > p:last-child {
-                margin-top: auto;
                 margin-bottom: 0;
             }
             .project-fig-table {
@@ -376,8 +375,61 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             html[data-theme="dark"] .project-table-wrap .table-caption {
                 color: #9aa3ad;
             }
+             
+            @media (min-width: 1200px) {
+                .project-split {
+                    margin-left: -4rem;
+                    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+                }
+                .project-fig-table {
+                    margin-left: -4rem;
+                    grid-template-columns: minmax(340px, 470px) minmax(250px, 1fr);
+                }
+            }
+             
+            .home-content { position: relative; }
+            .home-content h2 { scroll-margin-top: 1.5rem; }
+            .home-toc { display: none; }
+            @media (min-width: 1500px) {
+                .home-toc {
+                    display: block;
+                    position: absolute;
+                    top: 0;
+                    bottom: 0;
+                    right: calc(100% + 5rem);
+                    width: 150px;
+                }
+                .home-toc ul {
+                    position: sticky;
+                    top: 2rem;
+                    list-style: none;
+                    margin: 0;
+                    padding: 0 0 0 0.85rem;
+                    border-left: 1px solid rgba(127, 127, 127, 0.3);
+                    font-size: 0.82rem;
+                    line-height: 1.4;
+                }
+                .home-toc li + li { margin-top: 0.6rem; }
+                .home-toc a {
+                    display: block;
+                    color: inherit;
+                    opacity: 0.6;
+                    text-decoration: none;
+                }
+                .home-toc a:hover,
+                .home-toc a.active { opacity: 1; }
+                .home-toc a.active { font-weight: 700; }
+            }
         </style>
         <main class="home-content pl-sm-4 ml-sm-5">
+            <nav class="home-toc" aria-label="On this page">
+                <ul>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#papers--preprints">Papers &amp; Preprints</a></li>
+                    <li><a href="#ongoing-research-projects">Ongoing Research Projects</a></li>
+                    <li><a href="#future-research-directions">Future Research Directions</a></li>
+                </ul>
+            </nav>
             <p>I am a master&rsquo;s student in theoretical physics moving into AI agent research, focusing on <strong>continual learning</strong>, <strong>self-evolving agents</strong>, and <strong>reinforcement learning</strong>. I am applying for <strong>PhD positions starting in Fall 2027</strong>, and I am also open to <strong>research assistant or research internship opportunities from early 2027</strong>.</p>
 <h2 id="education">Education</h2>
 <div class="education-entry">
@@ -397,7 +449,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <h2 id="papers--preprints">Papers &amp; Preprints</h2>
 <p>Meng Bi, Jinhai Yang, <strong>Zili Tan</strong>, Bowei He, Hong Huang, and Xue Liu. <em>Wright–Gödel Machine: Mitigating Homogenization in Self-Improving Agents.</em> Under review at ICLR 2027.</p>
 <p><em>My contributions:</em> Investigated diversity collapse (&ldquo;genetic homogenization&rdquo;) in self-improving coding agents, proposed EXP3 over Thompson Sampling to maintain lineage diversity, and co-designed a BAI-MCTS-inspired evaluation strategy.</p>
-<p><a href="/papers/mitigating-genetic-homogenization.pdf">Read the paper (PDF)</a> · <a href="https://github.com/RuneTan/Mitigating-Genetic-Homogenization-in-Self-Improving-Agents">GitHub manuscript repository</a></p>
+<p><a href="/papers/mitigating-genetic-homogenization.pdf">Read the paper (PDF)</a> · <a href="https://github.com/RuneTan/Mitigating-Genetic-Homogenization-in-Self-Improving-Agents">GitHub manuscript repository</a> · <a href="https://openreview.net/profile?id=~Zili_Tan1">OpenReview profile</a></p>
 <h2 id="ongoing-research-projects">Ongoing Research Projects</h2>
 <h3 id="memturn-use-and-disuse-memory-turnover-for-continual-agent-learning">MemTurn: Use-and-Disuse Memory Turnover for Continual Agent Learning</h3>
 <p><em>Manuscript in preparation for ACL 2027 · Collaborator: Meng Bi</em></p>
@@ -410,13 +462,12 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
 <p>I designed MemTurn and built the initial prototype to coordinate external memory maintenance and LoRA parameter updates under fixed memory and compute budgets, co-introducing the <em>use-and-disuse</em> framing with Meng Bi. On a regular cycle, <strong>USE</strong> consolidates active memories and selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning; on a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved entries without training to prevent memory bloat while protecting plasticity.</p>
 <p>For evaluation, I designed three continual learning metrics (cumulative utility <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>, stability <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>, and plasticity <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>) and built the testing protocol around them on ScienceWorld and Database Exploration over Qwen3-8B. Full benchmark evaluations are currently underway.</p>
-<p><a href="/papers/memturn-preprint.pdf">Draft preprint (PDF)</a></p>
     </div>
 </div>
 
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke, Nikhef &amp; University of Amsterdam</em></p>
-<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph and Pythia 8 simulations, using automated validation gates and native card review to catch configuration errors, resolve ambiguous physics choices, and deliver verified particle-level <strong>HepMC2</strong> files. Using Astra 6.2 and Gemini 4 Neon, I constructed and validated a <strong>24-task particle-level benchmark</strong> from ATLAS Monte Carlo job options, on which the full workflow achieves a <strong>23/24 (95.8%) physics pass rate</strong>. Paired ablations confirm that disabling the validation gates lowers accuracy, triggers a silent physics failure, and increases token usage (Table 1).</p>
+<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph and Pythia 8 simulations, using automated validation gates and native card review to catch configuration errors, resolve ambiguous physics choices, and deliver verified particle-level <strong>HepMC2</strong> files. Using Astra 6.2 and Gemini 4 Neon to help draft the tasks, I constructed and validated a <strong>24-task particle-level benchmark</strong> from ATLAS Monte Carlo job options. With <code>deepseek-flash</code> running the workflow, the full pipeline achieves a <strong>23/24 (95.8%) physics pass rate</strong>. In a paired ablation, disabling the validation gates lowered the pass rate to 22/24, produced one silent physics failure, and increased token usage, suggesting that the gates help catch configuration errors (Table 1). Compared with an earlier version, simplifying the agent prompts cut token usage from 4.27M to 1.17M (about 3.6×) at the same pass rate.</p>
 <div class="project-fig-table">
     <figure class="project-figure">
         <img src="/images/smeft-workflow-fig.svg?v=5" alt="Color-coded serial pipeline of the SMEFT agentic workflow: Request (NL/JSON) through Plan &amp; Spec, Cards, and Simulate (MadGraph 2.9, LHE, Pythia 8.3) to HepMC2 delivery, with explicit validation gates and bounded repair/human review." loading="lazy" />
@@ -451,7 +502,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tbody>
 </table>
 
-        <p class="table-caption"><strong>Table 1:</strong> Benchmark v3 results (24 particle-level tasks, <code>deepseek-flash</code>).</p>
+        <p class="table-caption"><strong>Table 1:</strong> Benchmark v3 results (24 particle-level tasks; workflow run with <code>deepseek-flash</code>).</p>
     </div>
 </div>
 
@@ -463,6 +514,22 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p>In theoretical physics, a derivation can lead to an unphysical solution, prompting us to ask whether a starting assumption has been pushed beyond its range of validity while keeping any revision consistent with evidence and known principles. I am interested in studying a related question through reinforcement learning: when an agent&rsquo;s reasoning stalls, can it learn when to continue along its current path, when to gather more evidence, and when it has grounds to revise an underlying assumption—and can that judgment transfer to unfamiliar tasks?</p>
 
         </main>
+        <script>
+        (function () {
+            var links = document.querySelectorAll('.home-toc a');
+            if (!links.length) return;
+            var heads = [].slice.call(document.querySelectorAll('.home-content h2[id]'));
+            function update() {
+                var cur = null;
+                heads.forEach(function (h) { if (h.getBoundingClientRect().top < window.innerHeight * 0.35) cur = h; });
+                links.forEach(function (a) {
+                    a.classList.toggle('active', !!cur && decodeURIComponent(a.hash.slice(1)) === cur.id);
+                });
+            }
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+        </script>
     
 
             </div>

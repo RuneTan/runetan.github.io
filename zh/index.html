@@ -284,7 +284,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 flex-direction: column;
             }
             .project-split-body > p:last-child {
-                margin-top: auto;
                 margin-bottom: 0;
             }
             .project-fig-table {
@@ -376,8 +375,61 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             html[data-theme="dark"] .project-table-wrap .table-caption {
                 color: #9aa3ad;
             }
+             
+            @media (min-width: 1200px) {
+                .project-split {
+                    margin-left: -4rem;
+                    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+                }
+                .project-fig-table {
+                    margin-left: -4rem;
+                    grid-template-columns: minmax(340px, 470px) minmax(250px, 1fr);
+                }
+            }
+             
+            .home-content { position: relative; }
+            .home-content h2 { scroll-margin-top: 1.5rem; }
+            .home-toc { display: none; }
+            @media (min-width: 1500px) {
+                .home-toc {
+                    display: block;
+                    position: absolute;
+                    top: 0;
+                    bottom: 0;
+                    right: calc(100% + 5rem);
+                    width: 150px;
+                }
+                .home-toc ul {
+                    position: sticky;
+                    top: 2rem;
+                    list-style: none;
+                    margin: 0;
+                    padding: 0 0 0 0.85rem;
+                    border-left: 1px solid rgba(127, 127, 127, 0.3);
+                    font-size: 0.82rem;
+                    line-height: 1.4;
+                }
+                .home-toc li + li { margin-top: 0.6rem; }
+                .home-toc a {
+                    display: block;
+                    color: inherit;
+                    opacity: 0.6;
+                    text-decoration: none;
+                }
+                .home-toc a:hover,
+                .home-toc a.active { opacity: 1; }
+                .home-toc a.active { font-weight: 700; }
+            }
         </style>
         <main class="home-content pl-sm-4 ml-sm-5">
+            <nav class="home-toc" aria-label="本页目录">
+                <ul>
+                    <li><a href="#%e6%95%99%e8%82%b2%e7%bb%8f%e5%8e%86">教育经历</a></li>
+                    <li><a href="#%e8%ae%ba%e6%96%87%e4%b8%8e%e9%a2%84%e5%8d%b0%e6%9c%ac">论文与预印本</a></li>
+                    <li><a href="#%e6%ad%a3%e5%9c%a8%e8%bf%9b%e8%a1%8c%e4%b8%ad%e7%9a%84%e7%a0%94%e7%a9%b6%e9%a1%b9%e7%9b%ae">正在进行中的研究项目</a></li>
+                    <li><a href="#%e6%9c%aa%e6%9d%a5%e7%9a%84%e7%a0%94%e7%a9%b6%e6%96%b9%e5%90%91">未来的研究方向</a></li>
+                </ul>
+            </nav>
             <p>我目前在读理论物理硕士，正转向 AI 智能体研究，主要关注<strong>持续学习</strong>、<strong>智能体自进化</strong>与<strong>强化学习</strong>。我正在申请 <strong>2027 年秋季博士项目</strong>，也欢迎 <strong>2027 年初开始的科研助理（RA）或研究实习机会</strong>。</p>
 <h2 id="教育经历">教育经历</h2>
 <div class="education-entry">
@@ -397,7 +449,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <h2 id="论文与预印本">论文与预印本</h2>
 <p>Meng Bi, Jinhai Yang, <strong>Zili Tan</strong>, Bowei He, Hong Huang, and Xue Liu. <em>Wright–Gödel Machine: Mitigating Homogenization in Self-Improving Agents.</em> ICLR 2027 审稿中。</p>
 <p><em>主要贡献：</em> 研究递归自改进编程智能体中的多样性坍塌（“遗传同质化”），提出用 EXP3 替代 Thompson Sampling 以保留谱系探索多样性，并与合作者共同设计了受 BAI-MCTS 启发的评估策略。</p>
-<p><a href="/papers/mitigating-genetic-homogenization.pdf">阅读论文（PDF）</a> · <a href="https://github.com/RuneTan/Mitigating-Genetic-Homogenization-in-Self-Improving-Agents">GitHub 文稿仓库</a></p>
+<p><a href="/papers/mitigating-genetic-homogenization.pdf">阅读论文（PDF）</a> · <a href="https://github.com/RuneTan/Mitigating-Genetic-Homogenization-in-Self-Improving-Agents">GitHub 文稿仓库</a> · <a href="https://openreview.net/profile?id=~Zili_Tan1">OpenReview 主页</a></p>
 <h2 id="正在进行中的研究项目">正在进行中的研究项目</h2>
 <h3 id="memturn面向智能体持续学习的用进废退记忆更替">MemTurn：面向智能体持续学习的用进废退记忆更替</h3>
 <p><em>准备投稿 ACL 2027 · 合作者：Meng Bi</em></p>
@@ -410,13 +462,12 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
 <p>我设计了 MemTurn 框架并搭建了初始原型，在固定记忆和算力预算下将外部记忆维护与 LoRA 参数更新统一到同一套生命周期中，并与合作者 Meng Bi 共同引入“用进废退”的概念来刻画这一机制。在常规周期上，<strong>USE</strong> 对活跃记忆进行归纳，筛选跨任务高覆盖率的经验并通过混合监督微调进 LoRA；在较慢周期上，<strong>DISUSE</strong> 对长期未被检索的冷记忆做免训练压缩，在抑制记忆膨胀的同时保护模型可塑性。</p>
 <p>在评估方面，我设计了累积效用（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>）、稳定性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>）和可塑性（<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>）三项指标，并围绕这些指标基于 Qwen3-8B 在 ScienceWorld 和 Database Exploration 上制定了持续学习测试方案。目前完整基准实验正在进行中。</p>
-<p><a href="/papers/memturn-preprint.pdf">预览稿（PDF）</a></p>
     </div>
 </div>
 
 <h3 id="面向-lhc-的-smeft-事件生成智能体-ai-工作流">面向 LHC 的 SMEFT 事件生成：智能体 AI 工作流</h3>
 <p><em>硕士论文项目 · 进行中 · 导师：Wouter Verkerke 教授，Nikhef &amp; 阿姆斯特丹大学</em></p>
-<p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过自动校验门控与原生配置卡片审核（native card review）及时拦截配置错误、澄清模糊物理选项，并交付经校验的粒子级 <strong>HepMC2</strong> 文件。我借助 Astra 6.2 和 Gemini 4 Neon，基于 ATLAS 蒙特卡洛生成配置（Job Options）构建并校验了 <strong>24 题粒子级基准测试</strong>，完整工作流取得了 <strong>23/24（95.8%）的物理通过率</strong>；配对消融实验表明，去掉校验门控不仅会降低通过率、增加 token 消耗，还会触发静默物理错误（表 1）。</p>
+<p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过自动校验门控与原生配置卡片审核（native card review）及时拦截配置错误、澄清模糊物理选项，并交付经校验的粒子级 <strong>HepMC2</strong> 文件。我借助 Astra 6.2 和 Gemini 4 Neon 辅助出题，基于 ATLAS 蒙特卡洛生成配置（Job Options）构建并校验了 <strong>24 题粒子级基准测试</strong>。工作流本身由 <code>deepseek-flash</code> 驱动运行，完整工作流取得了 <strong>23/24（95.8%）的物理通过率</strong>；配对消融中，去掉校验门控后通过率降至 22/24，出现一次静默物理错误，token 消耗也有所上升，提示校验门控有助于拦截配置错误（表 1）。与早期版本相比，精简智能体提示词使 token 消耗从 4.27M 降至 1.17M（约 3.6 倍），通过率保持不变。</p>
 <div class="project-fig-table">
     <figure class="project-figure">
         <img src="/images/smeft-workflow-fig.svg?v=5" alt="按模块语义着色的 SMEFT 智能体模拟工作流串行图：物理需求依次经过规划与规格校验、卡片审核、MadGraph 与 Pythia 8 模拟并交付 HepMC2，配备显式校验门控与有界修复和人工审核闭环。" loading="lazy" />
@@ -451,7 +502,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tbody>
 </table>
 
-        <p class="table-caption"><strong>表 1：</strong> Benchmark v3（24 题粒子级测试，<code>deepseek-flash</code>）结果。</p>
+        <p class="table-caption"><strong>表 1：</strong> Benchmark v3 结果（24 题粒子级测试，工作流使用 <code>deepseek-flash</code> 运行）。</p>
     </div>
 </div>
 
@@ -463,6 +514,22 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p>在理论物理中，推导有时会给出非物理解，这时我们需要检查推导，也要追问哪条初始假设超出了适用范围，同时保证修正后的假设与证据和已知原理自洽。我希望从强化学习的角度研究一个类似问题：当智能体的推理陷入停滞时，它能否学会判断什么时候该沿着当前思路继续、什么时候该搜集更多证据、又什么时候有理由修正某条假设，并把这种判断迁移到陌生任务上？</p>
 
         </main>
+        <script>
+        (function () {
+            var links = document.querySelectorAll('.home-toc a');
+            if (!links.length) return;
+            var heads = [].slice.call(document.querySelectorAll('.home-content h2[id]'));
+            function update() {
+                var cur = null;
+                heads.forEach(function (h) { if (h.getBoundingClientRect().top < window.innerHeight * 0.35) cur = h; });
+                links.forEach(function (a) {
+                    a.classList.toggle('active', !!cur && decodeURIComponent(a.hash.slice(1)) === cur.id);
+                });
+            }
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+        </script>
     
 
             </div>
