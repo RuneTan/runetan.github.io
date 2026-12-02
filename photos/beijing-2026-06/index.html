@@ -43,6 +43,17 @@ html[data-theme="dark"] .control-btn { background: #14171f; }
 .taiji { display: block; width: 16px; height: 16px; }
 html[data-theme="dark"] .taiji { transform: rotate(180deg); }
 .taiji.spin { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+
+ 
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-anim body,
+  html.theme-anim body *,
+  html.theme-anim body *::before,
+  html.theme-anim body *::after {
+    transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease, stroke 0.5s ease !important;
+  }
+  html.theme-anim .taiji.spin { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+}
 .taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; transition: fill 0.5s; }
 .taiji .eye { fill: #f5f6f7; transition: fill 0.5s; }
 html[data-theme="dark"] .taiji .fish { fill: #f5f6f7; }
@@ -380,14 +391,20 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
   if (!btn) return;
   var el = btn.querySelector('.taiji');
   if (!el) return;
+  var root = document.documentElement;
   
-  var rot = document.documentElement.getAttribute('data-theme') === 'dark' ? 180 : 0;
+  var rot = root.getAttribute('data-theme') === 'dark' ? 180 : 0;
+  var fadeTimer;
   btn.addEventListener('click', function(){
     rot += 180;
     el.classList.add('spin');
     el.style.transform = 'rotate(' + rot + 'deg)';
-    var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', cur);
+    
+    root.classList.add('theme-anim');
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(function(){ root.classList.remove('theme-anim'); }, 600);
+    var cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', cur);
     try { localStorage.setItem('theme', cur); } catch(e) {}
   });
 })();
