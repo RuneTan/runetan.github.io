@@ -40,7 +40,9 @@ html[data-theme="dark"] .control-btn { background: #14171f; }
 
  
 #theme-toggle { padding: 0 6px; }
-.taiji { display: block; width: 16px; height: 16px; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.taiji { display: block; width: 16px; height: 16px; }
+html[data-theme="dark"] .taiji { transform: rotate(180deg); }
+.taiji.spin { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
 .taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; transition: fill 0.5s; }
 .taiji .eye { fill: #f5f6f7; transition: fill 0.5s; }
 html[data-theme="dark"] .taiji .fish { fill: #f5f6f7; }
@@ -391,21 +393,11 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
   var el = btn.querySelector('.taiji');
   if (!el) return;
   
-  var storedRot = '0';
-  try { storedRot = localStorage.getItem('taiji-rot') || '0'; } catch(e) {}
-  var rot = (Math.round((parseInt(storedRot, 10) || 0) / 180) % 2) * 180;
-  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  if ((rot === 180) !== dark) { rot = rot === 0 ? 180 : 0; }
-  
-  el.style.transition = 'none';
-  el.style.transform = 'rotate(' + rot + 'deg)';
-  void el.offsetWidth; 
-  el.style.transition = '';
-  try { localStorage.setItem('taiji-rot', String(rot)); } catch(e) {}
+  var rot = document.documentElement.getAttribute('data-theme') === 'dark' ? 180 : 0;
   btn.addEventListener('click', function(){
-    rot += 180; 
+    rot += 180;
+    el.classList.add('spin');
     el.style.transform = 'rotate(' + rot + 'deg)';
-    try { localStorage.setItem('taiji-rot', String(rot)); } catch(e) {}
     var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', cur);
     try { localStorage.setItem('theme', cur); } catch(e) {}

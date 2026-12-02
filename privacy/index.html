@@ -40,7 +40,9 @@ html[data-theme="dark"] .control-btn { background: #14171f; }
 
  
 #theme-toggle { padding: 0 6px; }
-.taiji { display: block; width: 16px; height: 16px; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.taiji { display: block; width: 16px; height: 16px; }
+html[data-theme="dark"] .taiji { transform: rotate(180deg); }
+.taiji.spin { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
 .taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; transition: fill 0.5s; }
 .taiji .eye { fill: #f5f6f7; transition: fill 0.5s; }
 html[data-theme="dark"] .taiji .fish { fill: #f5f6f7; }
@@ -207,10 +209,10 @@ third parties for their own purposes.</li>
 for personal information.</li>
 </ul>
 <h2 id="appearance-preferences-on-your-device">Appearance preferences on your device</h2>
-<p>The site reads and saves <code>theme</code> and <code>taiji-rot</code> in your browser&rsquo;s local storage to
-remember your light or dark theme and the theme button&rsquo;s orientation. These values
-are used only for the interface and are not sent to the analytics service. If your
-browser blocks local storage, you can still change the theme for the current page.</p>
+<p>The site reads and saves <code>theme</code> in your browser&rsquo;s local storage to remember your
+light or dark theme. This value is used only for the interface and is not sent to the
+analytics service. If your browser blocks local storage, you can still change the theme
+for the current page.</p>
 <h2 id="who-processes-it">Who processes it</h2>
 <p>Cloudflare, Inc. provides the analytics service and processes the request data on my
 behalf as a service provider. See
@@ -272,21 +274,11 @@ updated on 2 October 2026.</p>
   var el = btn.querySelector('.taiji');
   if (!el) return;
   
-  var storedRot = '0';
-  try { storedRot = localStorage.getItem('taiji-rot') || '0'; } catch(e) {}
-  var rot = (Math.round((parseInt(storedRot, 10) || 0) / 180) % 2) * 180;
-  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  if ((rot === 180) !== dark) { rot = rot === 0 ? 180 : 0; }
-  
-  el.style.transition = 'none';
-  el.style.transform = 'rotate(' + rot + 'deg)';
-  void el.offsetWidth; 
-  el.style.transition = '';
-  try { localStorage.setItem('taiji-rot', String(rot)); } catch(e) {}
+  var rot = document.documentElement.getAttribute('data-theme') === 'dark' ? 180 : 0;
   btn.addEventListener('click', function(){
-    rot += 180; 
+    rot += 180;
+    el.classList.add('spin');
     el.style.transform = 'rotate(' + rot + 'deg)';
-    try { localStorage.setItem('taiji-rot', String(rot)); } catch(e) {}
     var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', cur);
     try { localStorage.setItem('theme', cur); } catch(e) {}

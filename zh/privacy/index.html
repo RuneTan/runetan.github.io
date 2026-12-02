@@ -40,7 +40,9 @@ html[data-theme="dark"] .control-btn { background: #14171f; }
 
  
 #theme-toggle { padding: 0 6px; }
-.taiji { display: block; width: 16px; height: 16px; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.taiji { display: block; width: 16px; height: 16px; }
+html[data-theme="dark"] .taiji { transform: rotate(180deg); }
+.taiji.spin { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
 .taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; transition: fill 0.5s; }
 .taiji .eye { fill: #f5f6f7; transition: fill 0.5s; }
 html[data-theme="dark"] .taiji .fish { fill: #f5f6f7; }
@@ -203,9 +205,8 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <li><strong>没有账号、没有表单、没有邮件订阅</strong>——本站没有任何一处会要求你填写个人信息。</li>
 </ul>
 <h2 id="保存在设备上的外观偏好">保存在设备上的外观偏好</h2>
-<p>本站会在浏览器本地存储中读取和保存 <code>theme</code> 与 <code>taiji-rot</code>，用于记住深浅色主题和
-主题按钮的朝向。这些值仅用于界面显示，不会发送给统计服务。如果浏览器禁止本地
-存储，你仍然可以切换当前页面的主题。</p>
+<p>本站会在浏览器本地存储中读取和保存 <code>theme</code>，用于记住深浅色主题。该值仅用于界面
+显示，不会发送给统计服务。如果浏览器禁止本地存储，你仍然可以切换当前页面的主题。</p>
 <h2 id="由谁处理">由谁处理</h2>
 <p>统计服务由 Cloudflare, Inc. 提供，其作为受托方代为处理请求数据，处理方式见
 <a href="https://www.cloudflare.com/zh-cn/privacypolicy/">Cloudflare 隐私政策</a>。本站托管在
@@ -263,21 +264,11 @@ GitHub Pages 上，托管环节产生的请求日志见
   var el = btn.querySelector('.taiji');
   if (!el) return;
   
-  var storedRot = '0';
-  try { storedRot = localStorage.getItem('taiji-rot') || '0'; } catch(e) {}
-  var rot = (Math.round((parseInt(storedRot, 10) || 0) / 180) % 2) * 180;
-  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  if ((rot === 180) !== dark) { rot = rot === 0 ? 180 : 0; }
-  
-  el.style.transition = 'none';
-  el.style.transform = 'rotate(' + rot + 'deg)';
-  void el.offsetWidth; 
-  el.style.transition = '';
-  try { localStorage.setItem('taiji-rot', String(rot)); } catch(e) {}
+  var rot = document.documentElement.getAttribute('data-theme') === 'dark' ? 180 : 0;
   btn.addEventListener('click', function(){
-    rot += 180; 
+    rot += 180;
+    el.classList.add('spin');
     el.style.transform = 'rotate(' + rot + 'deg)';
-    try { localStorage.setItem('taiji-rot', String(rot)); } catch(e) {}
     var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', cur);
     try { localStorage.setItem('theme', cur); } catch(e) {}
