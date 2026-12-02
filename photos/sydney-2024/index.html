@@ -34,6 +34,8 @@ html[data-theme="dark"] .katex { color: #d7dce3; }
 .site-controls { position: fixed; top: 12px; right: 14px; z-index: 999; display: flex; gap: 8px; }
 .control-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 30px; padding: 0 10px; border: 1px solid rgba(127,127,127,.45); border-radius: 15px; background: #f8f9fa; color: inherit; font-size: 0.85rem; text-decoration: none !important; cursor: pointer; }
 html[data-theme="dark"] .control-btn { background: #14171f; }
+ 
+.site-controls .control-btn, .site-controls .control-btn:hover { color: inherit; }
 .control-btn:hover { border-color: rgba(127,127,127,.9); }
 
  
@@ -54,8 +56,8 @@ html[data-theme="dark"] .taiji { transform: rotate(180deg); }
   }
   html.theme-anim .taiji.spin { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) !important; }
 }
-.taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; transition: fill 0.5s; }
-.taiji .eye { fill: #f5f6f7; transition: fill 0.5s; }
+.taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; }
+.taiji .eye { fill: #f5f6f7; }
 html[data-theme="dark"] .taiji .fish { fill: #f5f6f7; }
 html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
