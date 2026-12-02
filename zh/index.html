@@ -486,7 +486,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </div>
 
 <h3 id="面向-lhc-的-smeft-事件生成智能体-ai-工作流">面向 LHC 的 SMEFT 事件生成：智能体 AI 工作流</h3>
-<p><em>硕士论文项目 · 进行中 · 导师：Wouter Verkerke 教授；日常指导：Oliver Rieger 博士，Nikhef &amp; 阿姆斯特丹大学</em></p>
+<p><em>硕士论文项目 · 进行中 · 导师：Wouter Verkerke 教授、Oliver Rieger 博士，Nikhef</em></p>
 <p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph 与 Pythia 8 模拟任务，通过自动校验门控与原生配置卡片审核（native card review）及时拦截配置错误、澄清模糊物理选项，并交付经校验的粒子级 <strong>HepMC2</strong> 文件。我借助 Astra 6.2 和 Gemini 4 Neon 辅助出题，基于 ATLAS 蒙特卡洛生成配置（Job Options）构建并校验了 <strong>24 题粒子级基准测试</strong>。工作流本身由 <code>deepseek-flash</code> 驱动运行，完整工作流取得了 <strong>23/24（95.8%）的物理通过率</strong>；配对消融中，去掉校验门控后通过率降至 22/24，出现一次静默物理错误，token 消耗也有所上升，提示校验门控有助于拦截配置错误（表 1）。与早期版本相比，精简智能体提示词使 token 消耗从 4.27M 降至 1.17M（约 3.6 倍），通过率保持不变。</p>
 <div class="project-fig-table">
     <figure class="project-figure">

@@ -486,7 +486,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </div>
 
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
-<p><em>MSc thesis · In progress · Advisor: Prof. Wouter Verkerke; Daily Supervisor: Dr. Oliver Rieger, Nikhef &amp; University of Amsterdam</em></p>
+<p><em>MSc thesis · In progress · Advisors: Prof. Wouter Verkerke and Dr. Oliver Rieger, Nikhef</em></p>
 <p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph and Pythia 8 simulations, using automated validation gates and native card review to catch configuration errors, resolve ambiguous physics choices, and deliver verified particle-level <strong>HepMC2</strong> files. Using Astra 6.2 and Gemini 4 Neon to help draft the tasks, I constructed and validated a <strong>24-task particle-level benchmark</strong> from ATLAS Monte Carlo job options. With <code>deepseek-flash</code> running the workflow, the full pipeline achieves a <strong>23/24 (95.8%) physics pass rate</strong>. In a paired ablation, disabling the validation gates lowered the pass rate to 22/24, produced one silent physics failure, and increased token usage, suggesting that the gates help catch configuration errors (Table 1). Compared with an earlier version, simplifying the agent prompts cut token usage from 4.27M to 1.17M (about 3.6×) at the same pass rate.</p>
 <div class="project-fig-table">
     <figure class="project-figure">
