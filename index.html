@@ -502,7 +502,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisors: Prof. Wouter Verkerke and Dr. Oliver Rieger, Nikhef</em></p>
-<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph and Pythia 8 simulations, using automated validation gates and native card review to catch configuration errors, resolve ambiguous physics choices, and deliver verified particle-level <strong>HepMC2</strong> files. Using Astra 6.2 and Gemini 4 Neon to help draft the tasks, I constructed and validated a <strong>24-task particle-level benchmark</strong> from ATLAS Monte Carlo job options. With <code>deepseek-flash</code> running the workflow, the full pipeline achieves a <strong>23/24 (95.8%) physics pass rate</strong>. In a paired ablation, disabling the validation gates lowered the pass rate to 22/24, produced one silent physics failure, and increased token usage, suggesting that the gates help catch configuration errors (Table 1). Compared with an earlier version, simplifying the agent prompts cut token usage from 4.27M to 1.17M (about 3.6×) at the same pass rate.</p>
+<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph5 and Pythia 8 simulations (running locally or via sealed HTCondor bundles), delivering verified particle-level <strong>LHE</strong> and <strong>HepMC2</strong> samples. Reliability is structured around three orthogonal layers: <strong>L1</strong> (structured parameter forms grounded in official UFO parameter names and defaults), <strong>L2</strong> (deterministic native MadGraph card compilation blocking free-hand LLM edits), and <strong>L3</strong> (automated physics validation gates auditing specs, native cards/SLHA blocks, and LHE banners with bounded repair or human approval). Using official ATLAS Monte Carlo job options, I constructed a <strong>24-task blind particle-level benchmark</strong> and ran a <strong>5-arm × 3-replicate ablation (360 blind trials)</strong> with <code>deepseek-flash</code> (low thinking level; mean ± 1 SD in Table 1). Relative to an unconstrained agent (<code>None</code>), the full workflow lifts pass rate from <strong>58.3% (14.0 ± 2.0/24)</strong> to <strong>93.1% (22.3 ± 0.6/24)</strong>, cuts silent physics failures from <strong>8.0 to 1.3 per run</strong>, and reduces API token consumption by <strong>over 10×</strong> (1.93M vs. 20.59M tokens per 24-case run; typical runs use under 1M tokens, median ~42k/task, &lt; €0.034/task). Layer ablations show that <strong>L2</strong> drives the largest cost reduction (&gt;12× vs. <code>No L2</code>), <strong>L1</strong> cuts token usage by ~5–7×, and <strong>L3</strong> tightens run-to-run variance (±0.6 vs. ±1.7 in <code>No L3</code>) while lifting <code>No L2</code> from 48.6% to 80.6% and eliminating silent SLHA parameter drift (<strong>24 → 0</strong> across 72 trials).</p>
 <div class="project-fig-table">
     <figure class="project-figure">
         <img src="/images/smeft-workflow-fig.svg?v=5" alt="Color-coded serial pipeline of the SMEFT agentic workflow: Request (NL/JSON) through Plan &amp; Spec, Cards, and Simulate (MadGraph 2.9, LHE, Pythia 8.3) to HepMC2 delivery, with explicit validation gates and bounded repair/human review." loading="lazy" />
@@ -514,30 +514,46 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <thead>
 <tr>
 <th>Configuration</th>
-<th style="text-align:right">Pass Rate</th>
+<th style="text-align:right">Pass (/24)</th>
+<th style="text-align:right">Silent Fails</th>
 <th style="text-align:right">Tokens</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Full (gates on)</strong></td>
-<td style="text-align:right"><strong>23/24 (95.8%)</strong></td>
-<td style="text-align:right"><strong>1.17M</strong></td>
+<td><strong>Full (L1+L2+L3)</strong></td>
+<td style="text-align:right"><strong>22.3 ± 0.6 (93.1%)</strong></td>
+<td style="text-align:right"><strong>1.3 ± 0.6</strong></td>
+<td style="text-align:right"><strong>1.93 ± 1.70M</strong></td>
 </tr>
 <tr>
-<td>Ablation (gates off)</td>
-<td style="text-align:right">22/24 (91.7%)</td>
-<td style="text-align:right">1.34M</td>
+<td>No L3 (L1+L2)</td>
+<td style="text-align:right">23.0 ± 1.7 (95.8%)</td>
+<td style="text-align:right">0.7 ± 1.2</td>
+<td style="text-align:right">1.47 ± 0.34M</td>
 </tr>
 <tr>
-<td>Earlier version (gates on)</td>
-<td style="text-align:right">23/24 (95.8%)</td>
-<td style="text-align:right">4.27M</td>
+<td>No L1 (L2+L3)</td>
+<td style="text-align:right">21.7 ± 2.3 (90.3%)</td>
+<td style="text-align:right">0.3 ± 0.6</td>
+<td style="text-align:right">10.23 ± 2.72M</td>
+</tr>
+<tr>
+<td>No L2 (L1+L3)</td>
+<td style="text-align:right">19.3 ± 1.5 (80.6%)</td>
+<td style="text-align:right">0.7 ± 0.6</td>
+<td style="text-align:right">23.66 ± 0.70M</td>
+</tr>
+<tr>
+<td>None (No layers)</td>
+<td style="text-align:right">14.0 ± 2.0 (58.3%)</td>
+<td style="text-align:right">8.0 ± 3.6</td>
+<td style="text-align:right">20.59 ± 1.40M</td>
 </tr>
 </tbody>
 </table>
 
-        <p class="table-caption"><strong>Table 1:</strong> Benchmark v3 results (24 particle-level tasks; workflow run with <code>deepseek-flash</code>).</p>
+        <p class="table-caption"><strong>Table 1:</strong> Benchmark v3 5-arm × 3-replicate ablation (360 blind trials, mean ± 1 SD; 24 particle-level ATLAS tasks run with <code>deepseek-flash</code>, low thinking level). Typical <code>Full</code> runs use &lt;1M tokens (Rep 1–2: 0.93–0.97M).</p>
     </div>
 </div>
 
