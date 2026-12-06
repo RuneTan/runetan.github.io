@@ -502,7 +502,8 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
 <h3 id="面向-lhc-的-smeft-事件生成智能体-ai-工作流">面向 LHC 的 SMEFT 事件生成：智能体 AI 工作流</h3>
 <p><em>硕士论文项目 · 进行中 · 导师：Wouter Verkerke 教授、Oliver Rieger 博士，Nikhef</em></p>
-<p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph5 与 Pythia 8 模拟任务（支持本地运行或封装离线 HTCondor 集群包），交付经校验的粒子级 <strong>LHE</strong> 与 <strong>HepMC2</strong> 样本。系统围绕三层可独立开关的可靠性防线构建：<strong>L1</strong>（基于官方 UFO 参数名与默认值的结构化参数表单）、<strong>L2</strong>（确定性原生 MadGraph 卡片编译，阻止大模型手改配置）和 <strong>L3</strong>（自动物理校验门控，审核规格、原生卡片/SLHA 块与 LHE banner，并配合有界自动修复或人工确认）。我基于官方 ATLAS 蒙特卡洛生成配置构建了 <strong>24 题粒子级盲测基准</strong>，并使用 <code>deepseek-flash</code>（low thinking）完成了 <strong>5 组 × 3 次重复的正交消融实验（共 360 次盲测，均值 ± 1 SD 见表 1）</strong>。相比无防线基线（<code>None</code>），完整工作流将通过率从 <strong>58.3%（14.0 ± 2.0/24）<strong>提升至 <strong>93.1%（22.3 ± 0.6/24）</strong>，静默物理错误从 <strong>8.0 降至 1.3 次/轮</strong>，API token 消耗降低</strong>超过 10 倍</strong>（每 24 题 1.93M 对比 20.59M；常规单轮低于 1M，中位数约 42k/题，均摊成本低于 €0.034/题）。分层消融表明：<strong>L2</strong> 贡献最大效率提升（相对 <code>No L2</code> 省超 12 倍 token），<strong>L1</strong> 节省约 5–7 倍 token，<strong>L3</strong> 在收紧完整系统方差（±0.6 对比 <code>No L3</code> 的 ±1.7）的同时，将无 L2 配置通过率从 48.6% 拉升至 80.6% 并彻底消除 SLHA 静默漂移（72 次试验中 <strong>24 → 0</strong>）。</p>
+<p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph5 与 Pythia 8 模拟任务，并在本地或 HTCondor 集群上交付经校验的粒子级 <strong>LHE</strong> 与 <strong>HepMC2</strong> 样本。系统围绕三层可独立开关的可靠性机制构建：结构化 UFO 参数表单（<strong>L1</strong>）、确定性原生卡片编译（<strong>L2</strong>）以及带自动修复与人工复核的物理校验门控（<strong>L3</strong>）。</p>
+<p>为系统评估可靠性，我基于官方 ATLAS 配置构建了 <strong>24 题粒子级盲测基准</strong>，并使用 <code>deepseek-flash</code> 完成了共 <strong>360 次重复消融盲测</strong>。相比无防护基线，完整工作流将物理通过率从 <strong>58.3% 提升至 93.1%</strong>，大幅降低了静默物理错误，并将 token 消耗降低<strong>超过 10 倍</strong>（表 1）。分层消融表明，确定性卡片编译贡献了最主要的效率提升，结构化参数表单显著降低了规划开销，而自动校验门控不仅收紧了多次运行的稳定性，也能在关闭原生编译时拦截静默参数漂移。</p>
 <div class="project-fig-table">
     <figure class="project-figure">
         <img src="/images/smeft-workflow-fig.svg?v=5" alt="按模块语义着色的 SMEFT 智能体模拟工作流串行图：物理需求依次经过规划与规格校验、卡片审核、MadGraph 与 Pythia 8 模拟并交付 HepMC2，配备显式校验门控与有界修复和人工审核闭环。" loading="lazy" />
@@ -553,7 +554,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tbody>
 </table>
 
-        <p class="table-caption"><strong>表 1：</strong> Benchmark v3 五组 × 三次重复消融结果（共 360 次盲测，均值 ± 1 SD；24 题粒子级 ATLAS 测试，工作流由 <code>deepseek-flash</code> 低思考模式运行）。常规完整运行低于 1M token（前两轮 0.93–0.97M）。</p>
+        <p class="table-caption"><strong>表 1：</strong> 24 题粒子级 ATLAS 盲测基准的 360 次重复消融结果（均值 ± 1 SD；工作流由 <code>deepseek-flash</code> 运行）。</p>
     </div>
 </div>
 
