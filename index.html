@@ -307,6 +307,11 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 align-items: stretch;
                 margin: 0.75rem 0 1.25rem;
             }
+            .project-split-wide {
+                grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+                align-items: center;
+                margin: 0.75rem 0 1.05rem;
+            }
             .project-split .project-figure {
                 margin: 0;
             }
@@ -351,6 +356,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 border-collapse: collapse;
                 font-size: 0.86rem;
                 line-height: 1.45;
+                font-variant-numeric: tabular-nums;
                 border-top: 1.8px solid currentColor;
                 border-bottom: 1.8px solid currentColor;
                 margin: 0;
@@ -379,16 +385,40 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 color: #6c757d;
                 line-height: 1.48;
             }
+            .project-table-standalone {
+                margin: 0.9rem 0 1.15rem;
+                max-width: 100%;
+            }
+            .project-table-standalone th,
+            .project-table-standalone td {
+                padding: 0.52rem 0.65rem;
+            }
+            .project-table-standalone th:first-child,
+            .project-table-standalone td:first-child {
+                padding-left: 0.35rem;
+            }
+            .project-table-standalone th:last-child,
+            .project-table-standalone td:last-child {
+                padding-right: 0.35rem;
+            }
+            .project-table-standalone .table-caption {
+                margin-top: 0.5rem;
+                padding-top: 0;
+            }
             @media (max-width: 880px) {
-                .project-fig-table {
+                .project-fig-table,
+                .project-split-wide {
                     grid-template-columns: minmax(0, 1fr);
                     gap: 1rem;
                 }
+                .project-split-wide .project-figure img {
+                    max-width: min(100%, 540px);
+                }
                 .project-fig-table .project-figure,
-                .project-table-wrap {
+                .project-fig-table .project-table-wrap {
                     max-width: min(100%, 440px);
                 }
-                .project-table-wrap .table-caption,
+                .project-fig-table .project-table-wrap .table-caption,
                 .project-fig-table .project-figure figcaption {
                     margin-top: 0.45rem;
                     padding-top: 0;
@@ -399,7 +429,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     grid-template-columns: minmax(0, 1fr);
                     gap: 0.9rem;
                 }
-                .project-split .project-figure img {
+                .project-split:not(.project-split-wide) .project-figure img {
                     max-width: min(100%, 300px);
                 }
                 .project-split-body > p:last-child {
@@ -415,6 +445,10 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 .project-split {
                     margin-left: -4rem;
                     grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+                }
+                .project-split-wide {
+                    margin-left: -4rem;
+                    grid-template-columns: minmax(340px, 415px) minmax(0, 1fr);
                 }
                 .project-fig-table {
                     margin-left: -4rem;
@@ -502,14 +536,19 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
 <h3 id="agentic-ai-workflows-for-smeft-event-generation-at-the-lhc">Agentic AI Workflows for SMEFT Event Generation at the LHC</h3>
 <p><em>MSc thesis · In progress · Advisors: Prof. Wouter Verkerke and Dr. Oliver Rieger, Nikhef</em></p>
-<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph5 and Pythia 8 simulations, delivering verified particle-level <strong>LHE</strong> and <strong>HepMC2</strong> samples locally or on HTCondor. Reliability is built around three independently toggleable layers: structured UFO parameter forms (<strong>L1</strong>), deterministic native card compilation (<strong>L2</strong>), and automated physics validation gates (<strong>L3</strong>) with bounded repair and physicist review.</p>
-<p>To evaluate the system systematically, I constructed a <strong>24-task blind particle-level benchmark</strong> from official ATLAS job options and ran replicated ablations totaling <strong>360 trials</strong> with <code>deepseek-flash</code>. Relative to an unconstrained agent, the full workflow raises the physics pass rate from <strong>58.3% to 93.1%</strong>, sharply reduces silent physics failures, and lowers token consumption by <strong>over 10×</strong> (Table 1). Across the ablations, deterministic card compilation drives the largest efficiency gains, structured parameter forms substantially cut planning overhead, and automated validation gates tighten run-to-run stability while catching silent parameter drift when native compilation is disabled.</p>
-<div class="project-fig-table">
-    <figure class="project-figure">
+<div class="project-split project-split-wide">
+    <figure class="project-figure project-figure-compact">
         <img src="/images/smeft-workflow-fig.svg?v=5" alt="Color-coded serial pipeline of the SMEFT agentic workflow: Request (NL/JSON) through Plan &amp; Spec, Cards, and Simulate (MadGraph 2.9, LHE, Pythia 8.3) to HepMC2 delivery, with explicit validation gates and bounded repair/human review." loading="lazy" />
         <figcaption><strong>Figure 2:</strong> Serial pipeline of the SMEFT agentic workflow.</figcaption>
     </figure>
-    <div class="project-table-wrap">
+    <div class="project-split-body">
+
+<p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph5 and Pythia 8 simulations, delivering verified particle-level <strong>LHE</strong> and <strong>HepMC2</strong> samples locally or on HTCondor. Reliability is built around three independently toggleable layers: structured UFO parameter forms (<strong>L1</strong>), deterministic native card compilation (<strong>L2</strong>), and automated physics validation gates (<strong>L3</strong>) with bounded repair and physicist review.</p>
+    </div>
+</div>
+
+<p>To evaluate the system systematically, I constructed a <strong>24-task blind particle-level benchmark</strong> from official ATLAS job options and ran replicated ablations totaling <strong>360 trials</strong> with <code>deepseek-flash</code>. Relative to an unconstrained agent, the full workflow raises the physics pass rate from <strong>58.3% to 93.1%</strong>, sharply reduces silent physics failures, and lowers token consumption by <strong>over 10×</strong> (Table 1). Across the ablations, deterministic card compilation drives the largest efficiency gains, structured parameter forms substantially cut planning overhead, and automated validation gates tighten run-to-run stability while catching silent parameter drift when native compilation is disabled.</p>
+<div class="project-table-wrap project-table-standalone">
 
 <table>
 <thead>
@@ -554,8 +593,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tbody>
 </table>
 
-        <p class="table-caption"><strong>Table 1:</strong> Replicated ablation results on the 24-task blind ATLAS particle-level benchmark across 360 trials (mean ± 1 SD; workflow run with <code>deepseek-flash</code>).</p>
-    </div>
+    <p class="table-caption"><strong>Table 1:</strong> Blind 24-task ablation results (360 trials, mean ± 1 SD, <code>deepseek-flash</code>).</p>
 </div>
 
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial</a></p>
