@@ -10,17 +10,17 @@
     <script>
     (function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
-    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.197260174678977271696a6f49d550d658f608c0648ac7d3a39d682c74618ae6.woff" crossorigin><style>
+    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.e0ed7245842e2a8a797437f89d5f5d4f1f4dd04ff5032c3b2ef1f233c161146e.woff" crossorigin><style>
 @font-face {
   font-family: "SiteNotoSerifSC";
-  src: url("/fonts/noto-serif-sc-400.197260174678977271696a6f49d550d658f608c0648ac7d3a39d682c74618ae6.woff") format("woff");
+  src: url("/fonts/noto-serif-sc-400.e0ed7245842e2a8a797437f89d5f5d4f1f4dd04ff5032c3b2ef1f233c161146e.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "SiteNotoSerifSC";
-  src: url("/fonts/noto-serif-sc-700.3fbd71c5a7d8e49a9d8810146c5a05fe63214403f000cd1c89baee3af6ed2acc.woff") format("woff");
+  src: url("/fonts/noto-serif-sc-700.33f2c1b3bf5f4ad4e4f2ac0ad96af1c5ad5291bd5ca1ba79082d53847e06757f.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -126,7 +126,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     
     
     
-    <link rel="stylesheet" href="/css/theme.min.1a6759f0abc97c0b1b949ef623f0975bee02afe1bb7698b297f0d586bc2b0560.css">
+    <link rel="stylesheet" href="/css/theme.min.3e733cf6dbc50c60dee9986b93a94e466a9bf3c421efcb0d6dc23191db47cd27.css">
 
     
     
@@ -276,8 +276,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 font-size: 0.95em;
                 font-style: italic;
                 text-align: right;
-                font-variant-numeric: lining-nums tabular-nums;
-                font-feature-settings: "lnum" 1, "tnum" 1;
             }
             .home-content .education-degree {
                 grid-area: degree;
@@ -343,6 +341,11 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .project-figure {
                 margin: 1rem 0 1.15rem;
                 text-align: center;
+            }
+             
+            .project-figure-pipeline {
+                width: min(100%, 490px);
+                margin: 0.95rem auto 1.15rem;
             }
             .project-figure img {
                 width: 100%;
@@ -546,17 +549,17 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
              
             @media (min-width: 1100px) {
                 .project-split .project-figure {
-                    width: 288px;
-                    margin-left: -2.25rem;
-                    margin-right: 1.5rem;
+                    width: 280px;
+                    margin-left: -2rem;
+                    margin-right: 1.45rem;
                 }
                 .project-split-wide .project-figure {
                     width: 390px;
-                    margin-left: -2.25rem;
-                    margin-right: 1.5rem;
+                    margin-left: -2rem;
+                    margin-right: 1.45rem;
                 }
                 .project-fig-table {
-                    margin-left: -2.25rem;
+                    margin-left: -2rem;
                     grid-template-columns: minmax(340px, 470px) minmax(250px, 1fr);
                 }
             }
@@ -564,14 +567,14 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .home-content { position: relative; }
             .home-content h2 { scroll-margin-top: 1.5rem; }
             .home-toc { display: none; }
-            @media (min-width: 1320px) {
+            @media (min-width: 1180px) {
                 .home-toc {
                     display: block;
                     position: absolute;
                     top: 0;
                     bottom: 0;
-                    right: calc(100% + 4.25rem);
-                    width: 150px;
+                    right: calc(100% + 3.75rem);
+                    width: 148px;
                 }
                 .home-toc ul {
                     position: sticky;
@@ -593,6 +596,12 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 .home-toc a:hover,
                 .home-toc a.active { opacity: 1; }
                 .home-toc a.active { font-weight: 700; }
+            }
+            @media (min-width: 1380px) {
+                .home-toc {
+                    right: calc(100% + 4.25rem);
+                    width: 152px;
+                }
             }
         </style>
         <main class="home-content">
@@ -641,18 +650,13 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
 <h3 id="面向-lhc-的-smeft-事件生成智能体-ai-工作流">面向 LHC 的 SMEFT 事件生成：智能体 AI 工作流</h3>
 <p><em>硕士论文项目 · 进行中 · 导师：Wouter Verkerke 教授、Oliver Rieger 博士，Nikhef</em></p>
-<div class="project-split project-split-wide">
-    <figure class="project-figure project-figure-compact">
-        <img src="/images/smeft-workflow-fig.svg?v=5" alt="按模块语义着色的 SMEFT 智能体模拟工作流串行图：物理需求依次经过规划与规格校验、卡片审核、MadGraph 与 Pythia 8 模拟并交付 HepMC2，配备显式校验门控与有界修复和人工审核闭环。" loading="lazy" />
-        <figcaption><strong>图 2：</strong> SMEFT 智能体模拟工作流串行架构。</figcaption>
-    </figure>
-    <div class="project-split-body">
-
 <p>我基于 LangGraph 搭建了模块化的智能体模拟工作流，可将自然语言物理需求转化为 MadGraph5 与 Pythia 8 模拟任务，并在本地或 HTCondor 集群上交付经校验的粒子级 <strong>LHE</strong> 与 <strong>HepMC2</strong> 样本。系统围绕三层可独立开关的可靠性机制构建：结构化 UFO 参数表单（<strong>L1</strong>）、确定性原生卡片编译（<strong>L2</strong>）以及带自动修复与人工复核的物理校验门控（<strong>L3</strong>）。</p>
-    </div>
-</div>
+<figure class="project-figure project-figure-pipeline">
+    <img src="/images/smeft-workflow-fig.svg?v=5" alt="按模块语义着色的 SMEFT 智能体模拟工作流串行图：物理需求依次经过规划与规格校验、卡片审核、MadGraph 与 Pythia 8 模拟并交付 HepMC2，配备显式校验门控与有界修复和人工审核闭环。" loading="lazy" />
+    <figcaption><strong>图 2：</strong> SMEFT 智能体模拟工作流串行架构。</figcaption>
+</figure>
 
-<p>为系统评估可靠性，我基于官方 ATLAS 配置构建了 <strong>24 题粒子级盲测基准</strong>，并使用 <code>deepseek-flash</code> 完成了共 <strong>360 次重复消融盲测</strong>。相比无防护基线，完整工作流将物理通过率从 <strong>58.3% 提升至 93.1%</strong>，大幅降低了静默物理错误，并将 token 消耗降低<strong>超过 10 倍</strong>（表 1）。分层消融表明，确定性卡片编译贡献了最主要的效率提升，结构化参数表单显著降低了规划开销，而自动校验门控不仅收紧了多次运行的稳定性，也能在关闭原生编译时拦截静默参数漂移。</p>
+<p>为系统评估可靠性，我基于官方 ATLAS 配置构建了 <strong>24 题粒子级盲测基准</strong>，并使用 <code>deepseek-flash</code> 对每组配置完成了 <strong>3 轮重复消融盲测</strong>。相比无防护基线，完整工作流将物理通过率从 <strong>58.3% 提升至 93.1%</strong>，大幅降低了静默物理错误，并将 token 消耗降低<strong>超过 10 倍</strong>（表 1）。分层消融表明，确定性卡片编译贡献了最主要的效率提升，结构化参数表单显著降低了规划开销，而自动校验门控不仅收紧了多次运行的稳定性，也能在关闭原生编译时拦截静默参数漂移。</p>
 <div class="project-table-wrap project-table-standalone">
     <div class="project-table-scroll">
 
@@ -699,7 +703,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tbody>
 </table>
     </div>
-    <p class="table-caption"><strong>表 1：</strong> 24 题盲测消融结果（360 次试验，均值 ± 1 SD，<code>deepseek-flash</code>）。</p>
+    <p class="table-caption"><strong>表 1：</strong> 24 题盲测消融结果（每组配置 3 轮，均值 ± 1 SD，<code>deepseek-flash</code>）。</p>
 </div>
 
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">模拟工作流（GitHub）</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim 到探测器模拟教程</a></p>
