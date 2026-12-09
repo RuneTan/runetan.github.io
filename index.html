@@ -10,8 +10,7 @@
     <script>
     (function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
-    
-<style>
+    <style>
 html[data-theme="dark"] body { background-color: #14171f; color: #d7dce3; }
 html[data-theme="dark"] a { color: #8ab4f8; }
 html[data-theme="dark"] header h2 a,
@@ -107,7 +106,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     
     
     
-    <link rel="stylesheet" href="/css/theme.min.ec4be1c6dd6915c9d66e2f4a33e7f7c5cf4087d83d9b481d414c80bcfcd2257d.css">
+    <link rel="stylesheet" href="/css/theme.min.1a6759f0abc97c0b1b949ef623f0975bee02afe1bb7698b297f0d586bc2b0560.css">
 
     
     
@@ -222,18 +221,24 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <div class="container">
     
         <style>
-            .home-content { line-height: 1.65; }
+            .home-content {
+                max-width: 44em;
+                margin-left: auto;
+                margin-right: auto;
+                line-height: 1.55;
+            }
+            html[lang="zh"] .home-content { line-height: 1.75; }
             .home-content h2 {
                 font-size: 1.25rem;
                 letter-spacing: normal;
-                margin-top: 1.8rem;
-                margin-bottom: 0.7rem;
+                margin-top: 1.9rem;
+                margin-bottom: 0.75rem;
             }
             .home-content h2:first-child { margin-top: 0; }
             .home-content h3 {
                 font-size: 1.05rem;
                 letter-spacing: normal;
-                margin-top: 1.3rem;
+                margin-top: 1.35rem;
                 margin-bottom: 0.65rem;
             }
             .home-content p { margin-bottom: 1rem; }
@@ -251,6 +256,8 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 font-size: 0.95em;
                 font-style: italic;
                 text-align: right;
+                font-variant-numeric: lining-nums tabular-nums;
+                font-feature-settings: "lnum" 1, "tnum" 1;
             }
             .home-content .education-degree {
                 grid-area: degree;
@@ -262,6 +269,17 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 justify-self: end;
                 font-size: 0.95em;
                 text-align: right;
+                font-variant-numeric: lining-nums tabular-nums;
+                font-feature-settings: "lnum" 1, "tnum" 1;
+            }
+            html[lang="zh"] .education-dates,
+            html[lang="zh"] .home-content .education-degree {
+                font-style: normal;
+                color: #59616a;
+            }
+            html[lang="zh"][data-theme="dark"] .education-dates,
+            html[lang="zh"][data-theme="dark"] .home-content .education-degree {
+                color: #a7b0bb;
             }
             @media (max-width: 640px) {
                 .education-entry {
@@ -322,28 +340,25 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 text-align: left;
                 line-height: 1.48;
             }
+             
             .project-split {
-                display: grid;
-                grid-template-columns: minmax(190px, 224px) minmax(0, 1fr);
-                gap: 1.4rem;
-                align-items: stretch;
+                display: flow-root;
                 margin: 0.75rem 0 1.25rem;
             }
             .project-split-wide {
-                grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
-                align-items: center;
                 margin: 0.75rem 0 1.05rem;
             }
             .project-split .project-figure {
-                margin: 0;
+                float: left;
+                width: 244px;
+                margin: 0.15rem 1.45rem 0.6rem 0;
+            }
+            .project-split-wide .project-figure {
+                width: 350px;
             }
             .project-split .project-figure img {
                 max-width: 100%;
                 padding: 0.35rem;
-            }
-            .project-split-body {
-                display: flex;
-                flex-direction: column;
             }
             .project-split-body > p:last-child {
                 margin-bottom: 0;
@@ -369,16 +384,38 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 padding-top: 0.45rem;
             }
             .project-table-wrap {
-                overflow-x: auto;
                 display: flex;
                 flex-direction: column;
+            }
+            .project-table-scroll {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                background:
+                    linear-gradient(to right, #f8f9fa 30%, rgba(248, 249, 250, 0)),
+                    linear-gradient(to right, rgba(248, 249, 250, 0), #f8f9fa 70%) 100% 0,
+                    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0)),
+                    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0)) 100% 0;
+                background-repeat: no-repeat;
+                background-size: 28px 100%, 28px 100%, 10px 100%, 10px 100%;
+                background-attachment: local, local, scroll, scroll;
+            }
+            html[data-theme="dark"] .project-table-scroll {
+                background:
+                    linear-gradient(to right, #14171f 30%, rgba(20, 23, 31, 0)),
+                    linear-gradient(to right, rgba(20, 23, 31, 0), #14171f 70%) 100% 0,
+                    radial-gradient(farthest-side at 0 50%, rgba(215, 220, 227, 0.16), rgba(215, 220, 227, 0)),
+                    radial-gradient(farthest-side at 100% 50%, rgba(215, 220, 227, 0.16), rgba(215, 220, 227, 0)) 100% 0;
+                background-repeat: no-repeat;
+                background-size: 28px 100%, 28px 100%, 12px 100%, 12px 100%;
+                background-attachment: local, local, scroll, scroll;
             }
             .project-table-wrap table {
                 width: 100%;
                 border-collapse: collapse;
                 font-size: 0.86rem;
                 line-height: 1.45;
-                font-variant-numeric: tabular-nums;
+                font-variant-numeric: lining-nums tabular-nums;
+                font-feature-settings: "lnum" 1, "tnum" 1;
                 border-top: 1.8px solid currentColor;
                 border-bottom: 1.8px solid currentColor;
                 margin: 0;
@@ -428,13 +465,15 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 padding-top: 0;
             }
             @media (max-width: 880px) {
-                .project-fig-table,
-                .project-split-wide {
+                .project-fig-table {
                     grid-template-columns: minmax(0, 1fr);
                     gap: 1rem;
                 }
-                .project-split-wide .project-figure img {
+                .project-split-wide .project-figure {
+                    float: none;
+                    width: 100%;
                     max-width: min(100%, 540px);
+                    margin: 0 0 0.9rem;
                 }
                 .project-fig-table .project-figure,
                 .project-fig-table .project-table-wrap {
@@ -447,15 +486,37 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 }
             }
             @media (max-width: 768px) {
-                .project-split {
-                    grid-template-columns: minmax(0, 1fr);
-                    gap: 0.9rem;
-                }
-                .project-split:not(.project-split-wide) .project-figure img {
+                .project-split .project-figure {
+                    float: none;
+                    width: 100%;
                     max-width: min(100%, 300px);
+                    margin: 0 auto 0.9rem;
                 }
-                .project-split-body > p:last-child {
-                    margin-top: 0;
+                .project-split-wide .project-figure {
+                    max-width: min(100%, 540px);
+                }
+            }
+            @media (max-width: 575.98px) {
+                .project-table-standalone table {
+                    font-size: 0.78rem;
+                }
+                .project-table-standalone th,
+                .project-table-standalone td {
+                    padding: 0.44rem 0.35rem;
+                }
+                .project-table-standalone::before {
+                    content: "Swipe table horizontally →";
+                    display: block;
+                    font-size: 0.76em;
+                    color: #6c757d;
+                    text-align: right;
+                    margin-bottom: 0.25rem;
+                }
+                html[lang="zh"] .project-table-standalone::before {
+                    content: "左右滑动查看完整表格 →";
+                }
+                html[data-theme="dark"] .project-table-standalone::before {
+                    color: #9aa3ad;
                 }
             }
             html[data-theme="dark"] .project-figure figcaption,
@@ -463,17 +524,19 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 color: #9aa3ad;
             }
              
-            @media (min-width: 1200px) {
-                .project-split {
-                    margin-left: -4rem;
-                    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+            @media (min-width: 1100px) {
+                .project-split .project-figure {
+                    width: 288px;
+                    margin-left: -2.25rem;
+                    margin-right: 1.5rem;
                 }
-                .project-split-wide {
-                    margin-left: -4rem;
-                    grid-template-columns: minmax(340px, 415px) minmax(0, 1fr);
+                .project-split-wide .project-figure {
+                    width: 390px;
+                    margin-left: -2.25rem;
+                    margin-right: 1.5rem;
                 }
                 .project-fig-table {
-                    margin-left: -4rem;
+                    margin-left: -2.25rem;
                     grid-template-columns: minmax(340px, 470px) minmax(250px, 1fr);
                 }
             }
@@ -481,13 +544,13 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .home-content { position: relative; }
             .home-content h2 { scroll-margin-top: 1.5rem; }
             .home-toc { display: none; }
-            @media (min-width: 1500px) {
+            @media (min-width: 1320px) {
                 .home-toc {
                     display: block;
                     position: absolute;
                     top: 0;
                     bottom: 0;
-                    right: calc(100% + 5rem);
+                    right: calc(100% + 4.25rem);
                     width: 150px;
                 }
                 .home-toc ul {
@@ -498,7 +561,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     padding: 0 0 0 0.85rem;
                     border-left: 1px solid rgba(127, 127, 127, 0.3);
                     font-size: 0.82rem;
-                    line-height: 1.4;
+                    line-height: 1.45;
                 }
                 .home-toc li + li { margin-top: 0.6rem; }
                 .home-toc a {
@@ -512,7 +575,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 .home-toc a.active { font-weight: 700; }
             }
         </style>
-        <main class="home-content pl-sm-4 ml-sm-5">
+        <main class="home-content">
             <nav class="home-toc" aria-label="On this page">
                 <ul>
                     <li><a href="#education">Education</a></li>
@@ -552,7 +615,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     <div class="project-split-body">
 
 <p>I designed MemTurn and built the initial prototype to coordinate external memory maintenance and LoRA parameter updates under fixed memory and compute budgets, co-introducing the <em>use-and-disuse</em> framing with Meng Bi. On a regular cycle, <strong>USE</strong> consolidates active memories and selects high-coverage cross-task procedures for mixed-supervision LoRA fine-tuning; on a slower cycle, <strong>DISUSE</strong> compresses cold, unretrieved entries without training to prevent memory bloat while protecting plasticity.</p>
-<p>For evaluation, I designed three continual learning metrics (cumulative utility <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>, stability <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>, and plasticity <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>) and built the testing protocol around them on ScienceWorld and Database Exploration over Qwen3-8B. Full benchmark evaluations are currently underway.</p>
+<p>For evaluation, I designed three continual learning metrics (cumulative utility &#x2060;<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>U</mi><mi>H</mi></msub></math>&#x2060;, stability &#x2060;<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>old</mi></msub></math>&#x2060;, and plasticity &#x2060;<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>G</mi><mi>new</mi></msub></math>&#x2060;) and built the testing protocol around them on ScienceWorld and Database Exploration over Qwen3-8B. Full benchmark evaluations are currently underway.</p>
     </div>
 </div>
 
@@ -571,6 +634,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 
 <p>To evaluate the system systematically, I constructed a <strong>24-task blind particle-level benchmark</strong> from official ATLAS job options and ran replicated ablations totaling <strong>360 trials</strong> with <code>deepseek-flash</code>. Relative to an unconstrained agent, the full workflow raises the physics pass rate from <strong>58.3% to 93.1%</strong>, sharply reduces silent physics failures, and lowers token consumption by <strong>over 10×</strong> (Table 1). Across the ablations, deterministic card compilation drives the largest efficiency gains, structured parameter forms substantially cut planning overhead, and automated validation gates tighten run-to-run stability while catching silent parameter drift when native compilation is disabled.</p>
 <div class="project-table-wrap project-table-standalone">
+    <div class="project-table-scroll">
 
 <table>
 <thead>
@@ -614,7 +678,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tr>
 </tbody>
 </table>
-
+    </div>
     <p class="table-caption"><strong>Table 1:</strong> Blind 24-task ablation results (360 trials, mean ± 1 SD, <code>deepseek-flash</code>).</p>
 </div>
 

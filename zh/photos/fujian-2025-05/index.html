@@ -9,8 +9,27 @@
     <script>
     (function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
-    
-<style>
+    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.197260174678977271696a6f49d550d658f608c0648ac7d3a39d682c74618ae6.woff" crossorigin><style>
+@font-face {
+  font-family: "SiteNotoSerifSC";
+  src: url("/fonts/noto-serif-sc-400.197260174678977271696a6f49d550d658f608c0648ac7d3a39d682c74618ae6.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SiteNotoSerifSC";
+  src: url("/fonts/noto-serif-sc-700.3fbd71c5a7d8e49a9d8810146c5a05fe63214403f000cd1c89baee3af6ed2acc.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+html[lang="zh"] body { font-family: "SiteNotoSerifSC", Georgia, "Songti SC", "STSong", "Noto Serif SC", serif; }
+ 
+html[lang="zh"] em { font-style: normal; color: #59616a; }
+html[lang="zh"][data-theme="dark"] em { color: #a7b0bb; }
+html[lang="zh"] em[lang="en"],
+html[lang="zh"][data-theme="dark"] em[lang="en"] { font-style: italic; color: inherit; }
 html[data-theme="dark"] body { background-color: #14171f; color: #d7dce3; }
 html[data-theme="dark"] a { color: #8ab4f8; }
 html[data-theme="dark"] header h2 a,
@@ -106,7 +125,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     
     
     
-    <link rel="stylesheet" href="/css/theme.min.ec4be1c6dd6915c9d66e2f4a33e7f7c5cf4087d83d9b481d414c80bcfcd2257d.css">
+    <link rel="stylesheet" href="/css/theme.min.1a6759f0abc97c0b1b949ef623f0975bee02afe1bb7698b297f0d586bc2b0560.css">
 
     
     

@@ -9,8 +9,7 @@
     <script>
     (function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
-    
-<style>
+    <style>
 html[data-theme="dark"] body { background-color: #14171f; color: #d7dce3; }
 html[data-theme="dark"] a { color: #8ab4f8; }
 html[data-theme="dark"] header h2 a,
@@ -106,7 +105,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     
     
     
-    <link rel="stylesheet" href="/css/theme.min.ec4be1c6dd6915c9d66e2f4a33e7f7c5cf4087d83d9b481d414c80bcfcd2257d.css">
+    <link rel="stylesheet" href="/css/theme.min.1a6759f0abc97c0b1b949ef623f0975bee02afe1bb7698b297f0d586bc2b0560.css">
 
     
     
@@ -223,7 +222,8 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     
     
     <style>
-        .undergraduate-notes { line-height: 1.65; }
+        .undergraduate-notes { max-width: 44em; margin-left: auto; margin-right: auto; line-height: 1.55; }
+        html[lang="zh"] .undergraduate-notes { line-height: 1.75; }
         .undergraduate-notes h1 { font-size: 1.5rem; margin-bottom: 0.65rem; }
         .undergraduate-notes h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
         .undergraduate-notes ul {
@@ -236,7 +236,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
         }
     </style>
-    <main class="undergraduate-notes pl-sm-4 ml-sm-5">
+    <main class="undergraduate-notes">
         <h1>Undergraduate Notes</h1>
         <p>These are personal study notes and presentation slides from my undergraduate years. All files are PDFs.</p>
 
