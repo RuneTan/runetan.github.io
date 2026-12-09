@@ -56,7 +56,15 @@ html[data-theme="dark"] .taiji { transform: rotate(180deg); }
     transition: background-color var(--theme-ease), color var(--theme-ease), border-color var(--theme-ease), fill var(--theme-ease), stroke var(--theme-ease) !important;
   }
   html.theme-anim .taiji.spin { transition: transform var(--theme-ease) !important; }
+   
+  html.theme-anim .site-controls a.control-btn {
+    transition: background-color var(--theme-ease), border-color var(--theme-ease) !important;
+    animation: lang-to-light 0.7s linear;
+  }
+  html.theme-anim[data-theme="dark"] .site-controls a.control-btn { animation-name: lang-to-dark; }
 }
+@keyframes lang-to-dark { 0% { color: #212529; } 35% { color: transparent; } 100% { color: #d7dce3; } }
+@keyframes lang-to-light { 0% { color: #d7dce3; } 35% { color: transparent; } 100% { color: #212529; } }
 .taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; }
 .taiji .eye { fill: #f5f6f7; }
 html[data-theme="dark"] .taiji .fish { fill: #f5f6f7; }
