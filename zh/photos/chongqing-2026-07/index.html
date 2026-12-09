@@ -44,7 +44,8 @@ html[data-theme="dark"] .control-btn { background: #14171f; }
 #theme-toggle { padding: 0 6px; }
 .taiji { display: block; width: 16px; height: 16px; }
 html[data-theme="dark"] .taiji { transform: rotate(180deg); }
-.taiji.spin { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+:root { --theme-ease: 0.7s cubic-bezier(0.4, 0, 0.2, 1); }  
+.taiji.spin { transition: transform var(--theme-ease); }
 
  
 @media (prefers-reduced-motion: no-preference) {
@@ -52,9 +53,9 @@ html[data-theme="dark"] .taiji { transform: rotate(180deg); }
   html.theme-anim body *,
   html.theme-anim body *::before,
   html.theme-anim body *::after {
-    transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease, stroke 0.5s ease !important;
+    transition: background-color var(--theme-ease), color var(--theme-ease), border-color var(--theme-ease), fill var(--theme-ease), stroke var(--theme-ease) !important;
   }
-  html.theme-anim .taiji.spin { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+  html.theme-anim .taiji.spin { transition: transform var(--theme-ease) !important; }
 }
 .taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; }
 .taiji .eye { fill: #f5f6f7; }
@@ -482,7 +483,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     
     root.classList.add('theme-anim');
     clearTimeout(fadeTimer);
-    fadeTimer = setTimeout(function(){ root.classList.remove('theme-anim'); }, 600);
+    fadeTimer = setTimeout(function(){ root.classList.remove('theme-anim'); }, 800);
     var cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', cur);
     try { localStorage.setItem('theme', cur); } catch(e) {}
