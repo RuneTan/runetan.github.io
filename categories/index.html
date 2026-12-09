@@ -57,14 +57,21 @@ html[data-theme="dark"] .taiji { transform: rotate(180deg); }
   }
   html.theme-anim .taiji.spin { transition: transform var(--theme-ease) !important; }
    
-  html.theme-anim .site-controls a.control-btn {
-    transition: background-color var(--theme-ease), border-color var(--theme-ease) !important;
-    animation: lang-to-light 0.7s linear;
+  html.theme-anim .lang-label {
+    background-image: linear-gradient(90deg, var(--lang-new) 0 47%, var(--lang-old) 53% 100%);
+    background-size: 300% 100%;
+    background-position: 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: lang-wipe-l var(--theme-ease);
   }
-  html.theme-anim[data-theme="dark"] .site-controls a.control-btn { animation-name: lang-to-dark; }
+   
+  html.theme-anim[data-theme="dark"] .lang-label { --lang-old: #212529; --lang-new: #d7dce3; animation-name: lang-wipe-d; }
+  html.theme-anim[data-theme="light"] .lang-label { --lang-old: #d7dce3; --lang-new: #212529; }
 }
-@keyframes lang-to-dark { 0% { color: #212529; } 35% { color: transparent; } 100% { color: #d7dce3; } }
-@keyframes lang-to-light { 0% { color: #d7dce3; } 35% { color: transparent; } 100% { color: #212529; } }
+@keyframes lang-wipe-d { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes lang-wipe-l { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .taiji .fish { fill: #212529; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.4; }
 .taiji .eye { fill: #f5f6f7; }
 html[data-theme="dark"] .taiji .fish { fill: #f5f6f7; }
@@ -114,7 +121,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 <path class="fish" d="M50 4 A46 46 0 0 1 50 96 A23 23 0 0 1 50 50 A23 23 0 0 0 50 4 Z"/>
                 <circle class="eye" cx="50" cy="74" r="7"/>
             </svg>
-        </button><a class="control-btn" href="/zh/categories/">中文</a></div>
+        </button><a class="control-btn" href="/zh/categories/"><span class="lang-label">中文</span></a></div>
     <div class="row align-items-sm-center">
         
         <div class="col-sm-4 col-12 text-sm-right text-center">
