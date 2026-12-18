@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-	<meta name="generator" content="Hugo 0.126.1">
-    <title>Zili Tan</title>
+	<meta name="generator" content="Hugo 0.126.1"><title>Zili Tan</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Zili Tan — continual learning, self-evolving agents, and reinforcement learning. Joint MSc student in Physics and Astronomy at the University of Amsterdam and Vrije Universiteit Amsterdam." />
@@ -89,6 +88,15 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
  
 .gallery-album { margin-bottom: 2.4rem; }
 .gallery-album-head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.gallery-album-head h4,
+.gallery-album-head h1,
+.gallery-album-link { font-weight: 700; letter-spacing: normal; }
+.gallery-album-head h1,
+.gallery-album-link,
+.gallery-album-link:hover { color: #212529; }
+html[data-theme="dark"] .gallery-album-head h1,
+html[data-theme="dark"] .gallery-album-link,
+html[data-theme="dark"] .gallery-album-link:hover { color: #d7dce3; }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .gallery-item { display: block; }
 .gallery-item img { width: 100%; height: 180px; object-fit: cover; display: block; border-radius: 0.2rem; }
@@ -585,7 +593,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     <figcaption><strong>Figure 2:</strong> Serial pipeline of the SMEFT agentic workflow.</figcaption>
 </figure>
 
-<p>I built a <strong>24-task blind benchmark</strong> from official ATLAS job options and ran <strong>360 trials</strong> across five configurations. My workflow passed <strong>61 of 72 trials (84.7%)</strong> with <strong>no silent physics failures</strong>. On the same tasks and paired seeds, MadAgents v3 passed 10 of 72 (13.9%) and produced 56 silent failures. The full workflow used about <strong>1/38</strong> as many tokens as MadAgents v3.</p>
 <div class="project-table-wrap project-table-standalone">
     <div class="project-table-scroll">
 
@@ -632,10 +639,11 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tbody>
 </table>
     </div>
-    <p class="table-caption"><strong>Table 1:</strong> DeepSeek-V4.1-Flash (1214), thinking off. Pass rates and silent failures cover 72 trials per row. Tokens are in millions per 24-task run, reported as mean ± SD over three runs.</p>
+    <p class="table-caption"><strong>Table 1:</strong> 24-task blind benchmark adapted from official ATLAS job options (DeepSeek-V4.1-Flash (1214), thinking off, paired seeds). Pass rates and silent failures cover 72 trials per row (3 runs × 24 tasks); tokens are in millions per 24-task run (mean ± SD).</p>
 </div>
 
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial (GitHub)</a></p>
+<p><em>Baseline reference: <a href="https://github.com/MadGraphTeam/MadAgents">MadAgents</a> (Plehn, Schiller, &amp; Schmal, <a href="https://arxiv.org/abs/2601.21015">arXiv:2601.21015</a>; Diefenbacher et al., <a href="https://arxiv.org/abs/2607.22813">arXiv:2607.22813</a>).</em></p>
 <h2 id="future-research-directions">Future Research Directions</h2>
 <h3 id="fitnessutility-alignment-in-evolving-language-agents">Fitness–Utility Alignment in Evolving Language Agents</h3>
 <p>In self-evolving agent populations, selection usually favors individuals with the highest task performance. Yet performing well oneself and producing experience that helps <em>other</em> learners are distinct properties. I am designing controlled interactive environments to measure when individual fitness and transferable experience utility align or decouple—especially under varying exploration costs, environmental non-stationarity, and selection pressure—and whether performance-based selection amplifies this mismatch across generations.</p>

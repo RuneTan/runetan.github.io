@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="zh"><head>
-	<meta name="generator" content="Hugo 0.126.1">
-    <title>谭子立</title>
+	<meta name="generator" content="Hugo 0.126.1"><title>谭子立</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="谭子立——智能体的持续学习、自进化与强化学习。阿姆斯特丹大学与阿姆斯特丹自由大学物理与天文学联合硕士生。" />
@@ -10,17 +9,17 @@
     <script>
     (function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
-    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.c33a928292523276bf1934851a67258fa5cddcc1d72f1be6bade83b8a7f8a9ec.woff" crossorigin><style>
+    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.b393a457134946305c563f44261e3c44833ddd4a27aaee8ea38bf77eaed69d16.woff" crossorigin><style>
 @font-face {
   font-family: "SiteNotoSerifSC";
-  src: url("/fonts/noto-serif-sc-400.c33a928292523276bf1934851a67258fa5cddcc1d72f1be6bade83b8a7f8a9ec.woff") format("woff");
+  src: url("/fonts/noto-serif-sc-400.b393a457134946305c563f44261e3c44833ddd4a27aaee8ea38bf77eaed69d16.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "SiteNotoSerifSC";
-  src: url("/fonts/noto-serif-sc-700.740c2e21f4b98c2d06360dd2dcd4a69a03ce0c98f5137ab40b3e33d8e125fb92.woff") format("woff");
+  src: url("/fonts/noto-serif-sc-700.c656d485a4138ffd909ffe49ae0ba9c1c5aa6241408112e1b22688dccd55889e.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -31,6 +30,8 @@ html[lang="zh"] em { font-style: normal; color: #59616a; }
 html[lang="zh"][data-theme="dark"] em { color: #a7b0bb; }
 html[lang="zh"] em[lang="en"],
 html[lang="zh"][data-theme="dark"] em[lang="en"] { font-style: italic; color: inherit; }
+html[lang="zh"] a em[lang="en"] { color: #007bff; }
+html[lang="zh"][data-theme="dark"] a em[lang="en"] { color: #8ab4f8; }
 html[data-theme="dark"] body { background-color: #14171f; color: #d7dce3; }
 html[data-theme="dark"] a { color: #8ab4f8; }
 html[data-theme="dark"] header h2 a,
@@ -109,6 +110,15 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
  
 .gallery-album { margin-bottom: 2.4rem; }
 .gallery-album-head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.gallery-album-head h4,
+.gallery-album-head h1,
+.gallery-album-link { font-weight: 700; letter-spacing: normal; }
+.gallery-album-head h1,
+.gallery-album-link,
+.gallery-album-link:hover { color: #212529; }
+html[data-theme="dark"] .gallery-album-head h1,
+html[data-theme="dark"] .gallery-album-link,
+html[data-theme="dark"] .gallery-album-link:hover { color: #d7dce3; }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .gallery-item { display: block; }
 .gallery-item img { width: 100%; height: 180px; object-fit: cover; display: block; border-radius: 0.2rem; }
@@ -605,7 +615,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     <figcaption><strong>图 2：</strong> SMEFT 智能体模拟工作流串行架构。</figcaption>
 </figure>
 
-<p>我基于 ATLAS 官方配置构建了 <strong>24 题粒子级盲测基准</strong>，对五组配置共完成 <strong>360 次试验</strong>。完整工作流通过了 <strong>72 次试验中的 61 次（84.7%）</strong>，<strong>未出现静默物理错误</strong>。在相同任务和配对随机种子下，MadAgents v3 通过 10 次（13.9%），出现 56 次静默物理错误。完整工作流的 token 用量约为 MadAgents v3 的 <strong>1/38</strong>。</p>
 <div class="project-table-wrap project-table-standalone">
     <div class="project-table-scroll">
 
@@ -652,10 +661,11 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tbody>
 </table>
     </div>
-    <p class="table-caption"><strong>表 1：</strong> 使用 DeepSeek-V4.1-Flash（1214），关闭思考模式。每组通过率和静默错误次数均按 72 次试验统计。Token 用量按每轮 24 题计算，列出三轮均值 ± 标准差。</p>
+    <p class="table-caption"><strong>表 1：</strong> 基于 ATLAS 官方配置构建的 24 题粒子级盲测基准（DeepSeek-V4.1-Flash（1214），关闭思考模式，配对随机种子）。每组通过率和静默错误次数统计自 72 次试验（3 轮 × 24 题）；Token 用量按每轮 24 题计算（均值 ± 标准差）。</p>
 </div>
 
 <p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">模拟工作流（GitHub）</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim 到探测器模拟教程（GitHub）</a></p>
+<p><em>基线参考：<a href="https://github.com/MadGraphTeam/MadAgents">MadAgents</a>（Plehn, Schiller, &amp; Schmal, <a href="https://arxiv.org/abs/2601.21015">arXiv:2601.21015</a>；Diefenbacher et al., <a href="https://arxiv.org/abs/2607.22813">arXiv:2607.22813</a>）。</em></p>
 <h2 id="研究方向">研究方向</h2>
 <h3 id="演化语言智能体中的个体适应度与经验效用对齐">演化语言智能体中的个体适应度与经验效用对齐</h3>
 <p>在自进化智能体群体中，筛选机制通常偏爱自身任务得分最高的个体。但“自己把任务做好”和“产生的经验能有效帮助其他学习者”是两回事。我计划在可控交互环境中，系统研究探索成本、环境非平稳性与选择压力如何决定个体适应度和经验迁移效用之间的一致或错配，以及表现导向的选择是否会在跨代传承中放大这种错配。</p>
