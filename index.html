@@ -21,7 +21,10 @@ html[data-theme="dark"] blockquote { background: #1b2029; border-left-color: #4a
 html[data-theme="dark"] blockquote:before { color: #5b6472; }
 html[data-theme="dark"] .badge.category,
 html[data-theme="dark"] .category { color: #14171f; background-color: #d7dce3; }
-html[data-theme="dark"] .badge-white { color: #d7dce3 !important; }
+.badge-white,
+.badge-white:hover { color: #212529; }
+html[data-theme="dark"] .badge-white,
+html[data-theme="dark"] .badge-white:hover { color: #d7dce3 !important; }
 html[data-theme="dark"] .highlight > pre,
 html[data-theme="dark"] pre,
 html[data-theme="dark"] code { color: #e8b08a; }
@@ -222,7 +225,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
     
         <style>
             .home-content {
-                max-width: 44em;
+                max-width: 46em;
                 margin-left: auto;
                 margin-right: auto;
                 line-height: 1.55;
@@ -243,28 +246,35 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             .home-content p { margin-bottom: 1rem; }
             .education-entry {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) max-content;
-                grid-template-areas: "institution dates" "degree grade";
-                gap: 0.15rem 1.5rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.15rem;
                 margin-bottom: 1.1rem;
             }
-            .education-institution { grid-area: institution; }
+            .education-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 1rem;
+            }
+            .education-institution,
+            .home-content .education-degree {
+                min-width: 0;
+            }
             .education-dates {
-                grid-area: dates;
-                justify-self: end;
+                flex-shrink: 0;
+                white-space: nowrap;
                 font-size: 0.95em;
                 font-style: italic;
                 text-align: right;
             }
             .home-content .education-degree {
-                grid-area: degree;
                 margin: 0;
                 font-style: italic;
             }
             .education-grade {
-                grid-area: grade;
-                justify-self: end;
+                flex-shrink: 0;
+                white-space: nowrap;
                 font-size: 0.95em;
                 text-align: right;
                 font-variant-numeric: lining-nums tabular-nums;
@@ -281,50 +291,32 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             @media (max-width: 640px) {
                 .education-entry {
+                    display: grid;
                     grid-template-columns: minmax(0, 1fr);
                     grid-template-areas: "institution" "degree" "grade" "dates";
                     row-gap: 0.2rem;
                 }
+                .education-row {
+                    display: contents;
+                }
+                .education-institution { grid-area: institution; }
+                .home-content .education-degree { grid-area: degree; }
+                .education-grade { grid-area: grade; }
+                .education-dates { grid-area: dates; }
                 .education-dates, .education-grade {
                     justify-self: start;
                     text-align: left;
+                    white-space: normal;
                     max-width: 100%;
                 }
             }
-            .research-interest {
-                border-bottom: 1px solid rgba(127, 127, 127, 0.35);
-            }
-            .research-interest summary {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.75rem;
-                padding: 0.8rem 0;
-                font-size: 1.05rem;
-                font-weight: 700;
-                cursor: pointer;
-                list-style: none;
-            }
-            .research-interest summary::-webkit-details-marker { display: none; }
-            .research-interest summary:focus-visible {
-                outline: 2px solid currentColor;
-                outline-offset: 3px;
-            }
-            .research-interest-chevron {
-                width: 1rem;
-                height: 1rem;
-                flex-shrink: 0;
-            }
-            .research-interest[open] .research-interest-chevron { transform: rotate(90deg); }
-            .research-interest-body { padding-top: 0.25rem; }
-            .research-interest:last-of-type { margin-bottom: 1rem; }
             .project-figure {
                 margin: 1rem 0 1.15rem;
                 text-align: center;
             }
              
             .project-figure-pipeline {
-                width: min(100%, 490px);
+                width: min(100%, 560px);
                 margin: 0.95rem auto 1.15rem;
             }
             .project-figure img {
@@ -348,16 +340,10 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 display: flow-root;
                 margin: 0.75rem 0 1.25rem;
             }
-            .project-split-wide {
-                margin: 0.75rem 0 1.05rem;
-            }
             .project-split .project-figure {
                 float: left;
                 width: 244px;
                 margin: 0.15rem 1.45rem 0.6rem 0;
-            }
-            .project-split-wide .project-figure {
-                width: 350px;
             }
             .project-split .project-figure img {
                 max-width: 100%;
@@ -366,26 +352,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .project-split-body > p:last-child {
                 margin-bottom: 0;
             }
-            .project-fig-table {
-                display: grid;
-                grid-template-columns: minmax(300px, 415px) minmax(250px, 1fr);
-                gap: 1.5rem;
-                align-items: stretch;
-                margin: 0.9rem 0 1.15rem;
-            }
-            .project-fig-table .project-figure {
-                margin: 0;
-                display: flex;
-                flex-direction: column;
-            }
-            .project-fig-table .project-figure img {
-                max-width: 100%;
-                padding: 0.35rem;
-            }
-            .project-fig-table .project-figure figcaption {
-                margin-top: auto;
-                padding-top: 0.45rem;
-            }
             .project-table-wrap {
                 display: flex;
                 flex-direction: column;
@@ -393,24 +359,28 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             .project-table-scroll {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
-                background:
-                    linear-gradient(to right, #f8f9fa 30%, rgba(248, 249, 250, 0)),
-                    linear-gradient(to right, rgba(248, 249, 250, 0), #f8f9fa 70%) 100% 0,
-                    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0)),
-                    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0)) 100% 0;
-                background-repeat: no-repeat;
-                background-size: 28px 100%, 28px 100%, 10px 100%, 10px 100%;
-                background-attachment: local, local, scroll, scroll;
             }
-            html[data-theme="dark"] .project-table-scroll {
-                background:
-                    linear-gradient(to right, #14171f 30%, rgba(20, 23, 31, 0)),
-                    linear-gradient(to right, rgba(20, 23, 31, 0), #14171f 70%) 100% 0,
-                    radial-gradient(farthest-side at 0 50%, rgba(215, 220, 227, 0.16), rgba(215, 220, 227, 0)),
-                    radial-gradient(farthest-side at 100% 50%, rgba(215, 220, 227, 0.16), rgba(215, 220, 227, 0)) 100% 0;
-                background-repeat: no-repeat;
-                background-size: 28px 100%, 28px 100%, 12px 100%, 12px 100%;
-                background-attachment: local, local, scroll, scroll;
+            @media (max-width: 640px) {
+                .project-table-scroll {
+                    background:
+                        linear-gradient(to right, #f8f9fa 30%, rgba(248, 249, 250, 0)),
+                        linear-gradient(to right, rgba(248, 249, 250, 0), #f8f9fa 70%) 100% 0,
+                        radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0)),
+                        radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0)) 100% 0;
+                    background-repeat: no-repeat;
+                    background-size: 28px 100%, 28px 100%, 10px 100%, 10px 100%;
+                    background-attachment: local, local, scroll, scroll;
+                }
+                html[data-theme="dark"] .project-table-scroll {
+                    background:
+                        linear-gradient(to right, #14171f 30%, rgba(20, 23, 31, 0)),
+                        linear-gradient(to right, rgba(20, 23, 31, 0), #14171f 70%) 100% 0,
+                        radial-gradient(farthest-side at 0 50%, rgba(215, 220, 227, 0.16), rgba(215, 220, 227, 0)),
+                        radial-gradient(farthest-side at 100% 50%, rgba(215, 220, 227, 0.16), rgba(215, 220, 227, 0)) 100% 0;
+                    background-repeat: no-repeat;
+                    background-size: 28px 100%, 28px 100%, 12px 100%, 12px 100%;
+                    background-attachment: local, local, scroll, scroll;
+                }
             }
             .project-table-wrap table {
                 width: 100%;
@@ -467,36 +437,12 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                 margin-top: 0.5rem;
                 padding-top: 0;
             }
-            @media (max-width: 880px) {
-                .project-fig-table {
-                    grid-template-columns: minmax(0, 1fr);
-                    gap: 1rem;
-                }
-                .project-split-wide .project-figure {
-                    float: none;
-                    width: 100%;
-                    max-width: min(100%, 540px);
-                    margin: 0 0 0.9rem;
-                }
-                .project-fig-table .project-figure,
-                .project-fig-table .project-table-wrap {
-                    max-width: min(100%, 440px);
-                }
-                .project-fig-table .project-table-wrap .table-caption,
-                .project-fig-table .project-figure figcaption {
-                    margin-top: 0.45rem;
-                    padding-top: 0;
-                }
-            }
             @media (max-width: 768px) {
                 .project-split .project-figure {
                     float: none;
                     width: 100%;
                     max-width: min(100%, 300px);
                     margin: 0 auto 0.9rem;
-                }
-                .project-split-wide .project-figure {
-                    max-width: min(100%, 540px);
                 }
             }
             @media (max-width: 575.98px) {
@@ -533,15 +479,6 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     margin-left: -2rem;
                     margin-right: 1.45rem;
                 }
-                .project-split-wide .project-figure {
-                    width: 390px;
-                    margin-left: -2rem;
-                    margin-right: 1.45rem;
-                }
-                .project-fig-table {
-                    margin-left: -2rem;
-                    grid-template-columns: minmax(340px, 470px) minmax(250px, 1fr);
-                }
             }
              
             .home-content { position: relative; }
@@ -553,7 +490,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     position: absolute;
                     top: 0;
                     bottom: 0;
-                    right: calc(100% + 3.75rem);
+                    right: calc(100% + 3.25rem);
                     width: 148px;
                 }
                 .home-toc ul {
@@ -567,11 +504,16 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     line-height: 1.45;
                 }
                 .home-toc li + li { margin-top: 0.6rem; }
-                .home-toc a {
+                .home-toc a,
+                .home-toc a:hover {
                     display: block;
-                    color: inherit;
-                    opacity: 0.6;
+                    color: #212529;
                     text-decoration: none;
+                }
+                .home-toc a { opacity: 0.6; }
+                html[data-theme="dark"] .home-toc a,
+                html[data-theme="dark"] .home-toc a:hover {
+                    color: #d7dce3;
                 }
                 .home-toc a:hover,
                 .home-toc a.active { opacity: 1; }
@@ -579,7 +521,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
             }
             @media (min-width: 1380px) {
                 .home-toc {
-                    right: calc(100% + 4.25rem);
+                    right: calc(100% + 4rem);
                     width: 152px;
                 }
             }
@@ -593,26 +535,33 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
                     <li><a href="#future-research-directions">Future Research Directions</a></li>
                 </ul>
             </nav>
-            <p>I am a master&rsquo;s student in theoretical physics moving into AI agent research, focusing on <strong>continual learning</strong>, <strong>self-evolving agents</strong>, and <strong>reinforcement learning</strong>. I am applying for <strong>PhD and MPhil positions starting in Fall 2027</strong>, and I am also open to <strong>research assistant or research internship opportunities in 2027</strong>.</p>
+            <p>I am a master&rsquo;s student in theoretical physics transitioning into AI agent research, focusing on <strong>continual learning</strong>, <strong>self-evolving agents</strong>, and <strong>reinforcement learning</strong>. I am applying for <strong>PhD and MPhil positions starting in Fall 2027</strong>, and I am also open to <strong>research assistant or research internship opportunities in 2027</strong>.</p>
 <h2 id="education">Education</h2>
 <div class="education-entry">
-    <strong class="education-institution">University of Amsterdam &amp; Vrije Universiteit Amsterdam</strong>
-    <span class="education-dates">09/2025–06/2027 (expected)</span>
-    <p class="education-degree">MSc in Physics and Astronomy (joint degree), Theoretical Physics track</p>
-    <span class="education-grade">GPA: 8.62/10</span>
+    <div class="education-row education-row-head">
+        <strong class="education-institution">University of Amsterdam &amp; Vrije Universiteit Amsterdam</strong>
+        <span class="education-dates">09/2025–06/2027 (expected)</span>
+    </div>
+    <div class="education-row education-row-sub">
+        <p class="education-degree">MSc in Physics and Astronomy (joint degree), Theoretical Physics track</p>
+        <span class="education-grade">GPA: 8.62/10</span>
+    </div>
 </div>
 
 <div class="education-entry">
-    <strong class="education-institution">Sun Yat-sen University</strong>
-    <span class="education-dates">09/2021–06/2025</span>
-    <p class="education-degree">BSc in Physics</p>
-    <span class="education-grade">GPA: 3.5/5.0</span>
+    <div class="education-row education-row-head">
+        <strong class="education-institution">Sun Yat-sen University</strong>
+        <span class="education-dates">09/2021–06/2025</span>
+    </div>
+    <div class="education-row education-row-sub">
+        <p class="education-degree">BSc in Physics</p>
+        <span class="education-grade">GPA: 3.5/5.0</span>
+    </div>
 </div>
 
 <h2 id="papers--preprints">Papers &amp; Preprints</h2>
 <p>Meng Bi, Jinhai Yang, <strong>Zili Tan</strong>, Bowei He, Hong Huang, and Xue Liu. <a href="https://openreview.net/forum?id=cQkSamYGQi"><em>Wright–Gödel Machine: Mitigating Homogenization in Self-Improving Agents.</em></a> Accepted at <strong>ICLR 2027</strong>.</p>
 <p>I studied why self-improving coding agents repeatedly select parents from a single lineage even when stronger agents emerge elsewhere. To preserve diversity, I proposed <strong>EXP3</strong> for parent selection and co-designed a <strong>BAI-MCTS-inspired</strong> strategy for deciding which candidates to test again. Removing either component reduced final accuracy on both coding benchmarks.</p>
-<p><a href="https://openreview.net/forum?id=cQkSamYGQi">OpenReview</a> · <a href="/papers/mitigating-genetic-homogenization.pdf">Read the paper (PDF)</a></p>
 <h2 id="ongoing-research-projects">Ongoing Research Projects</h2>
 <h3 id="memturn-use-and-disuse-memory-turnover-for-continual-agent-learning">MemTurn: Use-and-Disuse Memory Turnover for Continual Agent Learning</h3>
 <p><em>Manuscript in preparation for ACL 2027 · Collaborator: Meng Bi</em></p>
@@ -632,7 +581,7 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 <p><em>MSc thesis · In progress · Advisors: Prof. Wouter Verkerke and Dr. Oliver Rieger, Nikhef</em></p>
 <p>I built a modular LangGraph agentic workflow that translates natural-language particle-physics requests into MadGraph5 and Pythia 8 simulations, delivering verified particle-level <strong>LHE</strong> and <strong>HepMC2</strong> samples locally or on HTCondor. Reliability is built around three independently toggleable layers: structured UFO parameter forms (<strong>L1</strong>), deterministic native card compilation (<strong>L2</strong>), and automated physics validation gates (<strong>L3</strong>) with bounded repair and physicist review.</p>
 <figure class="project-figure project-figure-pipeline">
-    <img src="/images/smeft-workflow-fig.svg?v=5" alt="Color-coded serial pipeline of the SMEFT agentic workflow: Request (NL/JSON) through Plan &amp; Spec, Cards, and Simulate (MadGraph 2.9, LHE, Pythia 8.3) to HepMC2 delivery, with explicit validation gates and bounded repair/human review." loading="lazy" />
+    <img src="/images/smeft-workflow-fig.svg?v=6" alt="Color-coded serial pipeline of the SMEFT agentic workflow: Request (NL/JSON) through Plan &amp; Spec (LLM Planner, UFO Param Form L1, Env &amp; Spec Check), Cards (Card Compiler L2, Card Check, Card Review), and Simulate (MadGraph 2.9 Local/HTCondor, LHE, Sample Check, Pythia 8.3) to LHE &#43; HepMC2 delivery, with L3 validation gates routing mismatches to Bounded Repair / Human Review for targeted Re-card or Re-plan." loading="lazy" />
     <figcaption><strong>Figure 2:</strong> Serial pipeline of the SMEFT agentic workflow.</figcaption>
 </figure>
 
@@ -683,11 +632,10 @@ html[data-theme="dark"] .taiji .eye { fill: #212529; }
 </tbody>
 </table>
     </div>
-    <p class="table-caption"><strong>Table 1.</strong> DeepSeek-V4.1-Flash (1214), thinking off. Pass rates and silent failures cover 72 trials per row. Tokens are in millions per 24-task run, reported as the mean ± one standard deviation over three runs.</p>
+    <p class="table-caption"><strong>Table 1:</strong> DeepSeek-V4.1-Flash (1214), thinking off. Pass rates and silent failures cover 72 trials per row. Tokens are in millions per 24-task run, reported as mean ± SD over three runs.</p>
 </div>
 
-<p>Removing deterministic card generation (L2) caused every trial to fail. Removing the physics checks (L3) yielded two more passes overall, but all three attempts at the mixed-helicity WZ task fell short of the requested event count. With L3 enabled, the workflow passed that task in all three runs.</p>
-<p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow/blob/774071b060e6e74e3390d9e382c66b895b909c1d/experiments/particle_benchmark/README.md">Benchmark results</a> · <a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial</a></p>
+<p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial (GitHub)</a></p>
 <h2 id="future-research-directions">Future Research Directions</h2>
 <h3 id="fitnessutility-alignment-in-evolving-language-agents">Fitness–Utility Alignment in Evolving Language Agents</h3>
 <p>In self-evolving agent populations, selection usually favors individuals with the highest task performance. Yet performing well oneself and producing experience that helps <em>other</em> learners are distinct properties. I am designing controlled interactive environments to measure when individual fitness and transferable experience utility align or decouple—especially under varying exploration costs, environmental non-stationarity, and selection pressure—and whether performance-based selection amplifies this mismatch across generations.</p>

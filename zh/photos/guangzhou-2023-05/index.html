@@ -9,17 +9,17 @@
     <script>
     (function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
-    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.592287b16680fc7ac5f74b9c0e2c31c47f0052c199ee75421a165eb4b6c6eed6.woff" crossorigin><style>
+    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.c33a928292523276bf1934851a67258fa5cddcc1d72f1be6bade83b8a7f8a9ec.woff" crossorigin><style>
 @font-face {
   font-family: "SiteNotoSerifSC";
-  src: url("/fonts/noto-serif-sc-400.592287b16680fc7ac5f74b9c0e2c31c47f0052c199ee75421a165eb4b6c6eed6.woff") format("woff");
+  src: url("/fonts/noto-serif-sc-400.c33a928292523276bf1934851a67258fa5cddcc1d72f1be6bade83b8a7f8a9ec.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "SiteNotoSerifSC";
-  src: url("/fonts/noto-serif-sc-700.91c2d1a07d89c3c7ac76d6606348fc9b1052d40d1a8dcce287b36283cec7a09c.woff") format("woff");
+  src: url("/fonts/noto-serif-sc-700.740c2e21f4b98c2d06360dd2dcd4a69a03ce0c98f5137ab40b3e33d8e125fb92.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -40,7 +40,10 @@ html[data-theme="dark"] blockquote { background: #1b2029; border-left-color: #4a
 html[data-theme="dark"] blockquote:before { color: #5b6472; }
 html[data-theme="dark"] .badge.category,
 html[data-theme="dark"] .category { color: #14171f; background-color: #d7dce3; }
-html[data-theme="dark"] .badge-white { color: #d7dce3 !important; }
+.badge-white,
+.badge-white:hover { color: #212529; }
+html[data-theme="dark"] .badge-white,
+html[data-theme="dark"] .badge-white:hover { color: #d7dce3 !important; }
 html[data-theme="dark"] .highlight > pre,
 html[data-theme="dark"] pre,
 html[data-theme="dark"] code { color: #e8b08a; }
