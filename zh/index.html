@@ -9,17 +9,17 @@
     <script>
     (function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
     </script>
-    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.b393a457134946305c563f44261e3c44833ddd4a27aaee8ea38bf77eaed69d16.woff" crossorigin><style>
+    <link rel="preload" as="font" type="font/woff" href="/fonts/noto-serif-sc-400.352c2c19406495f15965978a004a8abb156e935c4a6ca9ae78375719e69c2f6b.woff" crossorigin><style>
 @font-face {
   font-family: "SiteNotoSerifSC";
-  src: url("/fonts/noto-serif-sc-400.b393a457134946305c563f44261e3c44833ddd4a27aaee8ea38bf77eaed69d16.woff") format("woff");
+  src: url("/fonts/noto-serif-sc-400.352c2c19406495f15965978a004a8abb156e935c4a6ca9ae78375719e69c2f6b.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "SiteNotoSerifSC";
-  src: url("/fonts/noto-serif-sc-700.c656d485a4138ffd909ffe49ae0ba9c1c5aa6241408112e1b22688dccd55889e.woff") format("woff");
+  src: url("/fonts/noto-serif-sc-700.f4c5773f9ed38376c9bed7fa4c772b89debe303478cb0a6a325ec0410e274baa.woff") format("woff");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -630,41 +630,41 @@ html[data-theme="dark"] .gallery-album-link:hover { color: #d7dce3; }
 <tbody>
 <tr>
 <td><strong>完整工作流</strong></td>
-<td style="text-align:right"><strong>84.7%</strong></td>
-<td style="text-align:right"><strong>0/72</strong></td>
-<td style="text-align:right"><strong>12.96 ± 1.62</strong></td>
+<td style="text-align:right"><strong>94.4%</strong></td>
+<td style="text-align:right"><strong>1/72</strong></td>
+<td style="text-align:right"><strong>1.49 ± 0.69</strong></td>
 </tr>
 <tr>
 <td>去掉 L3</td>
-<td style="text-align:right">87.5%</td>
+<td style="text-align:right">93.1%</td>
 <td style="text-align:right">0/72</td>
-<td style="text-align:right">10.64 ± 1.55</td>
+<td style="text-align:right">1.41 ± 0.87</td>
 </tr>
 <tr>
 <td>去掉 L1</td>
-<td style="text-align:right">58.3%</td>
-<td style="text-align:right">9/72</td>
-<td style="text-align:right">12.35 ± 2.43</td>
+<td style="text-align:right">81.9%</td>
+<td style="text-align:right">3/72</td>
+<td style="text-align:right">7.12 ± 0.57</td>
 </tr>
 <tr>
 <td>去掉 L2</td>
-<td style="text-align:right">0.0%</td>
-<td style="text-align:right">0/72</td>
-<td style="text-align:right">34.12 ± 1.03</td>
+<td style="text-align:right">73.6%</td>
+<td style="text-align:right">4/72</td>
+<td style="text-align:right">24.41 ± 4.59</td>
 </tr>
 <tr>
 <td>MadAgents v3</td>
-<td style="text-align:right">13.9%</td>
-<td style="text-align:right">56/72</td>
-<td style="text-align:right">489.61 ± 66.82</td>
+<td style="text-align:right">63.9%</td>
+<td style="text-align:right">25/72</td>
+<td style="text-align:right">28.85 ± 4.72</td>
 </tr>
 </tbody>
 </table>
     </div>
-    <p class="table-caption"><strong>表 1：</strong> 基于 ATLAS 官方配置构建的 24 题粒子级盲测基准（DeepSeek-V4.1-Flash（1214），关闭思考模式，配对随机种子）。每组通过率和静默错误次数统计自 72 次试验（3 轮 × 24 题）；Token 用量按每轮 24 题计算（均值 ± 标准差）。</p>
+    <p class="table-caption"><strong>表 1：</strong> 基于 ATLAS 官方配置构建的 24 题粒子级盲测。五组均使用 DeepSeek-V4.1-Flash（1214），思考强度设为低，随机种子配对。每组独立运行 3 轮，共 72 次试验。Token 用量按每轮 24 题统计，含缓存命中（均值 ± 标准差）。</p>
 </div>
 
-<p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">模拟工作流（GitHub）</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim 到探测器模拟教程（GitHub）</a></p>
+<p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">模拟工作流（GitHub）</a> · <a href="https://github.com/RuneTan/simulations-single-agentic-workflow/blob/f74ace44249febb953130ce2d8bf6a66539ddde2/experiments/particle_benchmark/README.md">盲测数据与对照实验</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim 到探测器模拟教程（GitHub）</a></p>
 <p><em>基线参考：<a href="https://github.com/MadGraphTeam/MadAgents">MadAgents</a>（Plehn, Schiller, &amp; Schmal, <a href="https://arxiv.org/abs/2601.21015">arXiv:2601.21015</a>；Diefenbacher et al., <a href="https://arxiv.org/abs/2607.22813">arXiv:2607.22813</a>）。</em></p>
 <h2 id="研究方向">研究方向</h2>
 <h3 id="演化语言智能体中的个体适应度与经验效用对齐">演化语言智能体中的个体适应度与经验效用对齐</h3>

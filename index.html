@@ -600,7 +600,7 @@ html[data-theme="dark"] .gallery-album-link:hover { color: #d7dce3; }
 <thead>
 <tr>
 <th>Configuration</th>
-<th style="text-align:right">Pass rate</th>
+<th style="text-align:right">Pass %</th>
 <th style="text-align:right">Silent failures</th>
 <th style="text-align:right">Tokens (M)</th>
 </tr>
@@ -608,41 +608,41 @@ html[data-theme="dark"] .gallery-album-link:hover { color: #d7dce3; }
 <tbody>
 <tr>
 <td><strong>Full workflow</strong></td>
-<td style="text-align:right"><strong>84.7%</strong></td>
-<td style="text-align:right"><strong>0/72</strong></td>
-<td style="text-align:right"><strong>12.96 ± 1.62</strong></td>
+<td style="text-align:right"><strong>94.4%</strong></td>
+<td style="text-align:right"><strong>1/72</strong></td>
+<td style="text-align:right"><strong>1.49 ± 0.69</strong></td>
 </tr>
 <tr>
 <td>Without L3</td>
-<td style="text-align:right">87.5%</td>
+<td style="text-align:right">93.1%</td>
 <td style="text-align:right">0/72</td>
-<td style="text-align:right">10.64 ± 1.55</td>
+<td style="text-align:right">1.41 ± 0.87</td>
 </tr>
 <tr>
 <td>Without L1</td>
-<td style="text-align:right">58.3%</td>
-<td style="text-align:right">9/72</td>
-<td style="text-align:right">12.35 ± 2.43</td>
+<td style="text-align:right">81.9%</td>
+<td style="text-align:right">3/72</td>
+<td style="text-align:right">7.12 ± 0.57</td>
 </tr>
 <tr>
 <td>Without L2</td>
-<td style="text-align:right">0.0%</td>
-<td style="text-align:right">0/72</td>
-<td style="text-align:right">34.12 ± 1.03</td>
+<td style="text-align:right">73.6%</td>
+<td style="text-align:right">4/72</td>
+<td style="text-align:right">24.41 ± 4.59</td>
 </tr>
 <tr>
 <td>MadAgents v3</td>
-<td style="text-align:right">13.9%</td>
-<td style="text-align:right">56/72</td>
-<td style="text-align:right">489.61 ± 66.82</td>
+<td style="text-align:right">63.9%</td>
+<td style="text-align:right">25/72</td>
+<td style="text-align:right">28.85 ± 4.72</td>
 </tr>
 </tbody>
 </table>
     </div>
-    <p class="table-caption"><strong>Table 1:</strong> 24-task blind benchmark adapted from official ATLAS job options (DeepSeek-V4.1-Flash (1214), thinking off, paired seeds). Pass rates and silent failures cover 72 trials per row (3 runs × 24 tasks); tokens are in millions per 24-task run (mean ± SD).</p>
+    <p class="table-caption"><strong>Table 1:</strong> Blind benchmark of 24 tasks adapted from ATLAS job options. All five configurations used DeepSeek-V4.1-Flash (1214) with low reasoning effort and paired seeds. Pass rates and silent failures cover 72 trials per row. Token totals include cache hits and are reported per 24-task run (mean ± SD across three runs).</p>
 </div>
 
-<p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial (GitHub)</a></p>
+<p><a href="https://github.com/RuneTan/simulations-single-agentic-workflow">Simulation workflow (GitHub)</a> · <a href="https://github.com/RuneTan/simulations-single-agentic-workflow/blob/f74ace44249febb953130ce2d8bf6a66539ddde2/experiments/particle_benchmark/README.md">Benchmark results and data</a> · <a href="https://github.com/RuneTan/smeftsim-to-detector-tutorial">SMEFTsim-to-detector tutorial (GitHub)</a></p>
 <p><em>Baseline reference: <a href="https://github.com/MadGraphTeam/MadAgents">MadAgents</a> (Plehn, Schiller, &amp; Schmal, <a href="https://arxiv.org/abs/2601.21015">arXiv:2601.21015</a>; Diefenbacher et al., <a href="https://arxiv.org/abs/2607.22813">arXiv:2607.22813</a>).</em></p>
 <h2 id="future-research-directions">Future Research Directions</h2>
 <h3 id="fitnessutility-alignment-in-evolving-language-agents">Fitness–Utility Alignment in Evolving Language Agents</h3>
